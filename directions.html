@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdance v5 · направления</title>
+<link rel="stylesheet" href="directions.css">
+</head>
+<body class="page">
+
+<header class="page-head" id="head">
+  <h1>Verdance v5 · три направления светлой темы</h1>
+  <p>Этап 1. Три разные идеи, не перекраска одной. Каждый экран кликабелен: истории открываются на весь экран, неделя разворачивается в месяц и год, день открывает лист снизу, занятие — лист записи. Фото — заглушки «фото студии», данные выдуманные.</p>
+  <nav class="switch" id="switch" aria-label="Какой экран сравнить"></nav>
+</header>
+
+<main class="cols" id="cols"></main>
+
+<section class="section" id="logo">
+  <h2>Логотип — вектор</h2>
+  <p>Знак и надпись VÉRDANCE обведены из PNG владельца по контуру (совпадение с исходником — 99,4 % по площади). Надпись используется только как изображение, шрифтом не набирается. Файлы — в <code>brand/</code>.</p>
+  <div class="logo-row">
+    <div class="logo-tile" style="background:#fff"><div><img src="brand/verdance-logo.svg" alt="Verdance — логотип на белом"><small style="color:#6E5E58">verdance-logo.svg · на белом</small></div></div>
+    <div class="logo-tile" style="background:#D5A871"><div><img src="brand/verdance-logo.svg" alt="Verdance — логотип на золоте"><small style="color:#3D0F1A">тот же файл · на золоте</small></div></div>
+    <div class="logo-tile" style="background:#681E28"><div><img src="brand/verdance-logo-white.svg" alt="Verdance — белый логотип на бордовом"><small style="color:#fff">verdance-logo-white.svg · на бордовом</small></div></div>
+  </div>
+</section>
+
+<section class="section" id="fonts">
+  <h2>Шрифты — сравнение с логотипом</h2>
+  <p>Все три — бесплатные (SIL Open Font License), с полной кириллицей, подключены локально из <code>fonts/</code>. Слово VÉRDANCE ниже набрано самим шрифтом — чтобы было видно, насколько он близок к надписи логотипа над ним.</p>
+  <div class="font-grid">
+    <div class="font-row">
+      <div class="meta"><b>Forum</b><span>Денис Машаров, OFL 1.1</span><span>одно начертание · нет знака ₽ (цены — в Onest)</span><em>рекомендую для заголовков</em></div>
+      <div class="specimen" style="font-family:'Forum'"><img class="wl" src="brand/verdance-wordmark.svg" alt="надпись логотипа"><div class="w">VÉRDANCE</div><div class="h">Расписание</div><div class="s">Записаться на пилатес</div><div class="n">0 1 2 3 4 5 6 7 8 9</div></div>
+    </div>
+    <div class="font-row">
+      <div class="meta"><b>Cormorant Garamond</b><span>Кристиан Тальманн, OFL 1.1</span><span>5 начертаний + курсив · старостильные цифры, мелкое очко — только крупно; крупная «1» похожа на «I»</span></div>
+      <div class="specimen" style="font-family:'Cormorant Garamond';font-weight:500"><img class="wl" src="brand/verdance-wordmark.svg" alt="надпись логотипа"><div class="w">VÉRDANCE</div><div class="h">Расписание</div><div class="s">Записаться на пилатес</div><div class="n" style="font-variant-numeric:lining-nums">0 1 2 3 4 5 6 7 8 9</div></div>
+    </div>
+    <div class="font-row">
+      <div class="meta"><b>Ysabeau Infant</b><span>Кристиан Тальманн, OFL 1.1</span><span>9 начертаний · расширяющиеся штрихи без засечек, читается и мелко</span></div>
+      <div class="specimen" style="font-family:'Ysabeau Infant';font-weight:500"><img class="wl" src="brand/verdance-wordmark.svg" alt="надпись логотипа"><div class="w">VÉRDANCE</div><div class="h">Расписание</div><div class="s">Записаться на пилатес</div><div class="n">0 1 2 3 4 5 6 7 8 9</div></div>
+    </div>
+    <div class="font-row">
+      <div class="meta"><b>Onest</b><span>OFL 1.1 · уже в проекте</span><span>основной текст, цифры, интерфейс</span><em>оставить для текста</em></div>
+      <div class="specimen" style="font-family:'Onest'"><div class="h" style="margin-top:0">Расписание</div><div class="s">Записаться на пилатес · 1 500 ₽</div><div class="n" style="font-variant-numeric:tabular-nums">0 1 2 3 4 5 6 7 8 9</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="colors">
+  <h2>Цвета и контраст</h2>
+  <p>Цвета сняты с логотипа. Правило: один акцент на экране, золото — редко, как материал. Контраст ниже считается прямо из токенов направлений (WCAG AA: текст ≥ 4.5, метки ≥ 3).</p>
+  <div class="swatches">
+    <div><i style="background:#681E28"></i><span>бордовый #681E28</span></div>
+    <div><i style="background:#3D0F1A"></i><span>тёмный бордовый #3D0F1A</span></div>
+    <div><i style="background:#1E4213"></i><span>лесной зелёный #1E4213</span></div>
+    <div><i style="background:#C99969"></i><span>золото #C99969</span></div>
+    <div><i style="background:#D5A871"></i><span>светлое золото #D5A871</span></div>
+    <div><i style="background:#563526"></i><span>коричневый #563526</span></div>
+  </div>
+  <div id="contrast"></div>
+</section>
+
+<script src="directions.js"></script>
+</body>
+</html>
