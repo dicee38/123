@@ -122,7 +122,7 @@ body.page {
 }
 .switch button[aria-pressed="true"] { color: #3D0F1A; }
 .cols { max-width: 1320px; margin: 0 auto; padding: 18px 24px 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.col h2 { font: 400 26px/1.15 "Forum", serif; margin: 0; color: #3D0F1A; }
+.col > h2 { font: 400 26px/1.15 "Forum", serif; margin: 0; color: #3D0F1A; }
 .col .tag { color: #7B6A64; margin: 2px 0 14px; }
 .stage { width: 100%; aspect-ratio: 390 / 844; position: relative; }
 .stage > .phone { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -131,7 +131,7 @@ body.page {
 .notes b { font-weight: 600; color: #2A1A18; }
 .stack .stage { margin-bottom: 18px; }
 .section { max-width: 1320px; margin: 0 auto; padding: 32px 24px; border-top: 1px solid #E2DAD2; }
-.section h2 { font: 400 30px/1.15 "Forum", serif; margin: 0 0 6px; color: #3D0F1A; }
+.section > h2 { font: 400 30px/1.15 "Forum", serif; margin: 0 0 6px; color: #3D0F1A; }
 .section > p { margin: 0 0 20px; color: #6E5E58; max-width: 760px; }
 .logo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .logo-tile { border-radius: 20px; padding: 36px 24px 22px; display: grid; place-items: center; min-height: 220px; text-align: center; }
@@ -479,3 +479,150 @@ button { font: inherit; color: inherit; }
 .dir-C .big .num { font-family: "Forum", serif; font-weight: 400; }
 body.only > *:not(.keep) { display: none !important; }
 body.only .section { border-top: 0; }
+
+/* ======================================================================
+   Выбор владельца · «Б · Глянец» — развитие B: обложка журнала.
+   Один акцент — тёмный бордовый с глянцем; золото — только как материал.
+   ====================================================================== */
+.dir-L {
+  --bg: #FAF7F3;
+  --surface: #F2ECE6;
+  --ink: #1A1012;
+  --muted: #6E6260;
+  --line: #E9E1D9;
+  --accent: #3D0F1A;
+  --on-accent: #FFFFFF;
+  --period: #681E28;
+  --on-period: #FFFFFF;
+  --forecast: #681E28;
+  --peak: #1E4213;
+  --booking: #3D0F1A;
+  --ring: linear-gradient(140deg, #E9CC9A, #C99969 50%, #8A6440);
+  --photo: #D9CEC4;
+  --photo-ink: #6A5C54;
+  --glass: rgba(250, 247, 243, .58);
+  --glass-strong: rgba(250, 247, 243, .84);
+  --glass-edge: rgba(255, 255, 255, .72);
+  --shadow: 0 12px 34px rgba(26, 16, 18, .12);
+  --r-sheet: 28px;
+  --r-photo: 18px;
+  --head: "Cormorant Garamond", "Forum", serif;
+  --body: "Onest", system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+}
+.photo.img { background-color: var(--photo); background-size: cover; background-position: center; }
+.photo.img::after { content: none; }
+.dir-L .eyebrow { font: 600 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.dir-L h1, .dir-L h2, .dir-L h3, .dir-L .ob-title, .dir-L .nm, .dir-L .tm, .dir-L .mtitle { font-feature-settings: "lnum" 1; }
+
+/* Глянцевая кнопка: функциональный блик материала, не декор */
+.dir-L .btn {
+  background: linear-gradient(180deg, #5B1A29 0%, #3D0F1A 52%, #2C0A12 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(0,0,0,.25), 0 10px 22px rgba(61,15,26,.26);
+  letter-spacing: .02em;
+}
+.dir-L .btn.done { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.dir-L .viewer .btn { background: linear-gradient(180deg, #FFFFFF, #F1EAE3); color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(0,0,0,.25); }
+.dir-L .fab-edit { background: linear-gradient(180deg, #5B1A29, #3D0F1A 52%, #2C0A12); }
+
+/* Обложка */
+.dir-L .cover { position: relative; height: 470px; margin-top: -50px; cursor: pointer; overflow: hidden; color: #fff; }
+.dir-L .cover .photo { position: absolute; inset: 0; transition: background-image .6s; }
+.dir-L .cover .kb { animation: kb 9s ease-out both; }
+.dir-L .vig { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(18,8,10,.48) 0%, rgba(18,8,10,0) 30%, rgba(18,8,10,0) 50%, rgba(18,8,10,.62) 100%); }
+.dir-L .cover .bars { position: absolute; top: 56px; left: 20px; right: 20px; display: flex; gap: 4px; }
+.dir-L .cover .bars i { flex: 1; height: 2px; border-radius: 1px; background: rgba(255,255,255,.38); }
+.dir-L .cover .bars i.on { background: #fff; }
+.dir-L .mast { position: absolute; top: 72px; left: 0; right: 0; height: 36px; display: flex; justify-content: center; align-items: center; }
+.dir-L .mast img { height: 21px; display: block; filter: drop-shadow(0 1px 8px rgba(0,0,0,.25)); }
+.dir-L .mast .round { position: absolute; right: 16px; top: 0; }
+.dir-L .issue { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font: 600 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+.dir-L .cl { position: absolute; left: 20px; right: 20px; bottom: 54px; }
+.dir-L .cl .eyebrow { margin-bottom: 8px; opacity: .92; }
+.dir-L .cl h2 { font: 500 48px/.98 var(--head); margin: 0; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.18); }
+
+/* Лист под обложкой */
+.dir-L .leaf { position: relative; margin-top: -30px; background: var(--bg); border-radius: 28px 28px 0 0; padding-top: 22px; }
+.dir-L .wk-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px; margin-bottom: 6px; }
+.dir-L .wk-head .link { color: var(--muted); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.dir-L .day { font-weight: 500; }
+.dir-L .day.today .n { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.dir-L .day.period .n { background: radial-gradient(120% 90% at 30% 20%, #8A2E3A 0%, #681E28 55%, #4E1520 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+.dir-L .hint { margin: 10px 20px 0; font-size: 14px; color: var(--muted); }
+.dir-L .hint .link { color: var(--muted); }
+.dir-L .next { margin: 20px 20px 0; display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; width: calc(100% - 40px); border: 0; border-top: 1px solid var(--line); padding: 18px 0 0; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.dir-L .th { height: 76px; border-radius: var(--r-photo); }
+.dir-L .next .nm { display: block; font: 500 26px/1.05 var(--head); }
+.dir-L .next .mt { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* Месяц / лист */
+.dir-L .sheet h3 { font-weight: 500; font-size: 34px; }
+.dir-L .month .mtitle { font-weight: 500; font-size: 28px; }
+.dir-L .carousel .photo { height: 220px; border-radius: 20px; }
+
+/* Просмотр истории */
+.dir-L .viewer .bars i { height: 2px; }
+.dir-L .viewer .who { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.dir-L .viewer .who img { width: 30px; height: 30px; border-radius: 50%; background: rgba(20,10,10,.45); padding: 5px; box-shadow: inset 0 0 0 1px rgba(233,204,154,.6); }
+.dir-L .viewer .vtxt .eyebrow { margin-bottom: 10px; opacity: .92; }
+.dir-L .viewer .vtxt h3 { font: 500 50px/.98 var(--head); letter-spacing: -.01em; }
+.dir-L .viewer .shade { height: 62%; background: linear-gradient(to top, rgba(18,8,10,.78), rgba(18,8,10,0)); }
+
+/* Онбординг */
+.dir-L .ob-hero { height: 290px; margin: -50px 0 0; position: relative; color: #fff; }
+.dir-L .ob-hero .photo { position: absolute; inset: 0; background-position: center 30%; }
+.dir-L .ob-hero .ob-top { position: absolute; top: 56px; left: 0; right: 0; }
+.dir-L .ob-hero .progress { background: rgba(255,255,255,.35); height: 3px; }
+.dir-L .ob-hero .progress b { background: #fff; }
+.dir-L .ob-hero .skip { color: #fff; }
+.dir-L .ob-hero .step { position: absolute; left: 20px; bottom: 50px; }
+.dir-L .ob-card { position: relative; margin-top: -28px; background: var(--bg); border-radius: 28px 28px 0 0; flex: 1; display: flex; flex-direction: column; }
+.dir-L .ob-q { padding-top: 28px; }
+.dir-L .ob-title { font: 500 40px/1 var(--head); letter-spacing: -.01em; }
+.dir-L .ob-sub { font-size: 15px; }
+.dir-L .strip-h { padding: 24px 20px 10px; color: var(--muted); }
+.dir-L .strip { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.dir-L .strip::-webkit-scrollbar { display: none; }
+.dir-L .chip { flex: 0 0 auto; min-width: 58px; height: 72px; padding: 0 10px; border-radius: 18px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; scroll-snap-align: center; }
+.dir-L .chip .w { font-size: 12px; color: var(--muted); }
+.dir-L .chip .n { font: 500 24px/1 var(--head); }
+.dir-L .chip[aria-pressed="true"] { background: linear-gradient(180deg, #5B1A29, #3D0F1A 52%, #2C0A12); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 18px rgba(61,15,26,.22); }
+.dir-L .chip[aria-pressed="true"] .w { color: rgba(255,255,255,.82); }
+.dir-L .ob-cta { padding-bottom: 40px; }
+
+/* Расписание */
+.dir-L .sc-head { align-items: flex-end; padding-bottom: 14px; }
+.dir-L .sc-head .eyebrow { color: var(--muted); margin-bottom: 6px; }
+.dir-L .sc-head h1 { font: 500 44px/.95 var(--head); letter-spacing: -.01em; }
+.dir-L .days button { font: 500 16px/1.2 var(--body); }
+.dir-L .lead { position: relative; display: block; width: calc(100% - 40px); height: 230px; margin: 14px 20px 6px; padding: 0; border: 0; border-radius: 24px; overflow: hidden; cursor: pointer; color: #fff; text-align: left; }
+.dir-L .lead .photo { position: absolute; inset: 0; }
+.dir-L .lead .vig { background: linear-gradient(to top, rgba(18,8,10,.66), rgba(18,8,10,0) 60%); }
+.dir-L .lead .lt { position: absolute; left: 18px; right: 18px; bottom: 16px; }
+.dir-L .lead .eyebrow { display: block; margin-bottom: 6px; opacity: .92; }
+.dir-L .lead .nm { display: block; font: 500 38px/1 var(--head); }
+.dir-L .lrow { width: 100%; display: grid; grid-template-columns: 70px 1fr 64px; gap: 12px; align-items: center; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.dir-L .lrow .tm, .dir-L .lrow .nm { font: 500 25px/1.05 var(--head); font-variant-numeric: lining-nums tabular-nums; }
+.dir-L .lrow .nm { display: block; }
+.dir-L .lrow .mt { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+.dir-L .lrow .th { width: 64px; height: 64px; border-radius: 16px; }
+
+/* Таб-бар */
+.dir-L .tabbar button[aria-current="page"] { color: var(--accent); }
+
+/* Страница: блок выбора владельца */
+.owner { border-top: 0; padding-top: 8px; }
+.owner-cols { padding: 6px 0 0; max-width: none; }
+.owner-notes { max-width: 1320px; margin: 18px 0 0; columns: 2; column-gap: 32px; }
+.owner-notes li { break-inside: avoid; }
+.stage1 { padding-bottom: 0; }
+@media (max-width: 1100px) { .owner-notes { columns: 1; } }
+/* Глянец · правки после самопроверки */
+.dir-L * { font-feature-settings: "lnum" 1; }
+.dir-L .lrow { align-items: baseline; }
+.dir-L .lrow .th { align-self: center; }
+.dir-L .strip { padding-bottom: 22px; margin-bottom: -18px; }
+.dir-L .viewer .shade { top: 0; height: auto; background: linear-gradient(to bottom, rgba(18,8,10,.45) 0%, rgba(18,8,10,0) 22%, rgba(18,8,10,0) 42%, rgba(18,8,10,.8) 100%); }
+.dir-L .carousel { scroll-padding-inline: 20px; }
+.dir-L .chip .w { font-size: 11px; }

@@ -12,11 +12,11 @@ const browser = process.argv[2] || ['C:/Program Files/Google/Chrome/Application/
 const profile = mkdtempSync(join(tmpdir(), 'vd-shot-'));
 const page = pathToFileURL(join(root, 'directions.html')).href;
 const shots = [];
-for (const d of ['A', 'B', 'C']) {
+for (const d of ['L', 'A', 'B', 'C']) {
   shots.push([d, 'home'], [d, 'onboarding'], [d, 'schedule'], [d, 'home', 'story'], [d, 'home', 'month'], [d, 'home', 'year'], [d, 'home', 'day'], [d, 'schedule', 'sheet']);
 }
 const only = process.env.ONLY;
-const pages = [["compare-home", "compare=home", 1440, 1560], ["compare-onboarding", "compare=onboarding", 1440, 1560], ["compare-schedule", "compare=schedule", 1440, 1560], ["fonts-compare", "only=fonts", 1400, 1500], ["logo", "only=logo", 1400, 560], ["colors-contrast", "only=colors", 1400, 1620]];
+const pages = [["owner-gloss", "only=owner", 1440, 1340], ["compare-home", "compare=home", 1440, 1560], ["compare-onboarding", "compare=onboarding", 1440, 1560], ["compare-schedule", "compare=schedule", 1440, 1560], ["fonts-compare", "only=fonts", 1400, 1500], ["logo", "only=logo", 1400, 560], ["colors-contrast", "only=colors", 1400, 1620]];
 for (const [name, q, w, h] of pages) {
   if (only && !name.startsWith(only)) continue;
   execFileSync(browser, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${profile}`, "--allow-file-access-from-files",

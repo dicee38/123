@@ -17,27 +17,29 @@
   const phaseOf = (cd) => (cd <= 5 ? 'restore' : cd <= 12 ? 'rise' : cd <= 16 ? 'peak' : 'balance');
   const PHASE = { restore: 'Восстановление', rise: 'Подъём', peak: 'Пик', balance: 'Баланс' };
   const LOAD = {
-    restore: ['мягкая нагрузка', 'стретчинг, пилатес, мягкая йога'],
-    rise: ['можно прибавить темп', 'барре, функциональная'],
-    peak: ['подойдёт активная нагрузка', 'функциональная, барре'],
+    restore: ['мягкая нагрузка', 'стретчинг, пилатес, гамаки'],
+    rise: ['можно прибавить темп', 'барре, кикбоксинг'],
+    peak: ['подойдёт активная нагрузка', 'кикбоксинг, барре'],
     balance: ['умеренная нагрузка', 'пилатес, стретчинг'],
   };
 
   /* ---------- Контент (синтетический) ---------- */
   const STORIES = [
-    { cap: 'Барре', title: 'Барре по субботам', text: 'Новый класс: осанка, баланс и мягкая сила. Первое занятие — 12 декабря в 11:00.', cta: 'Открыть расписание', tone: '#9C8A7E', sub: 'Новый класс · с 12 декабря' },
-    { cap: 'Зима', title: 'Утро в 8:00', text: 'С 14 декабря добавили утренний пилатес по будням. Успеть до работы — реально.', cta: 'Открыть расписание', tone: '#8E978A', sub: 'Пилатес по будням · с 14 декабря' },
-    { cap: 'Тренер', title: 'Знакомьтесь, Ксения', text: 'Ведёт стретчинг и барре. Любит медленные разминки и точную технику.', cta: 'Занятия Ксении', tone: '#A38F8B', sub: 'Стретчинг и барре' },
-    { cap: 'Зал 2', title: 'Второй зал готов', text: 'Светлый зал на 12 ковриков — для пилатеса и йоги.', cta: 'Открыть расписание', tone: '#A0927F', sub: '12 ковриков, много света' },
-    { cap: 'В подарок', title: 'Занятие в подарок', text: 'Сертификат на занятие или абонемент оформим на ресепшене за пару минут.', cta: 'Понятно', tone: '#9F9384', sub: 'Сертификаты на ресепшене' },
+    { cap: 'Барре', kicker: 'Новый класс', title: 'Барре по субботам', text: 'Станок, осанка и мягкая сила. Первое занятие — 12 декабря в 11:00.', cta: 'Открыть расписание', tone: '#9C8A7E', sub: 'Новый класс · с 12 декабря', img: 'barre' },
+    { cap: 'Утро', kicker: 'Расписание', title: 'Утро в 8:00', text: 'С 14 декабря добавили утренний пилатес по будням. Успеть до работы — реально.', cta: 'Открыть расписание', tone: '#8E978A', sub: 'Пилатес по будням · с 14 декабря', img: 'mat' },
+    { cap: 'Гамаки', kicker: 'Новый формат', title: 'Невесомость', text: 'Стретчинг в гамаках по вторникам и четвергам: вытяжение без нагрузки на спину.', cta: 'Открыть расписание', tone: '#A38F8B', sub: 'Гамаки · вторник и четверг', img: 'aerial' },
+    { cap: 'Ринг', kicker: 'Студия', title: 'Ринг готов', text: 'Кикбоксинг в своём темпе: груши, перчатки и тренер рядом.', cta: 'Открыть расписание', tone: '#A0927F', sub: 'Кикбоксинг · с понедельника', img: 'ring' },
+    { cap: 'В подарок', kicker: 'Подарок', title: 'Занятие в подарок', text: 'Сертификат на занятие или абонемент оформим на ресепшене за пару минут.', cta: 'Понятно', tone: '#9F9384', sub: 'Сертификаты на ресепшене', img: 'reception' },
   ];
   const SLOTS = [
-    { t: '08:30', n: 'Пилатес', who: 'Анна', room: 'Зал 1', left: 3, dur: 55, fit: true },
-    { t: '12:00', n: 'Стретчинг', who: 'Ксения', room: 'Зал 2', left: 6, dur: 50, fit: true },
-    { t: '19:00', n: 'Пилатес', who: 'Анна', room: 'Зал 1', left: 2, dur: 55, fit: true },
-    { t: '20:15', n: 'Мягкая йога', who: 'Вера', room: 'Зал 2', left: 4, dur: 60, fit: true },
-    { t: '21:00', n: 'Функциональная', who: 'Мила', room: 'Зал 1', left: 0, dur: 50, fit: false },
+    { t: '08:30', n: 'Пилатес', who: 'Анна', room: 'Зал 1', left: 3, dur: 55, fit: true, img: 'mat' },
+    { t: '12:00', n: 'Стретчинг', who: 'Ксения', room: 'Зал 2', left: 6, dur: 50, fit: true, img: 'hall-hammocks' },
+    { t: '19:00', n: 'Пилатес', who: 'Анна', room: 'Зал 1', left: 2, dur: 55, fit: true, img: 'mat' },
+    { t: '20:15', n: 'Гамаки', who: 'Вера', room: 'Зал 2', left: 4, dur: 60, fit: true, img: 'aerial' },
+    { t: '21:00', n: 'Кикбоксинг', who: 'Мила', room: 'Ринг', left: 0, dur: 50, fit: false, img: 'boxing' },
   ];
+  const SHEET_PHOTOS = { mat: ['mat', 'hall', 'reception'], 'hall-hammocks': ['hall-hammocks', 'hall', 'reception'], aerial: ['aerial', 'hall-hammocks', 'reception'], boxing: ['boxing', 'ring', 'reception'] };
+  const pic = (img, extra = '') => `<span class="photo img ${extra}" style="background-image:url(photos/${img}.jpg)"></span>`;
   const PLACES = (n) => (n === 0 ? 'мест нет' : n === 1 ? '1 место' : n < 5 ? `${n} места` : `${n} мест`);
 
   /* ---------- Иконки (линейные, 1.6) ---------- */
@@ -285,7 +287,67 @@
     },
   };
 
-  const DIRS = { A, B, C };
+  /* ---------- Выбор владельца · «Б · Глянец» (развитие B) ----------
+     Главная — обложка журнала: фото на весь экран, белая надпись логотипа, номер недели, заголовок-антиква.
+     Фото — из презентации студии (временно, до собственной съёмки). */
+  const coverBars = (st) => `<div class="bars">${STORIES.map((_, i) => `<i class="${i === st.hero ? 'on' : ''}"></i>`).join('')}</div>`;
+  const L = {
+    home(st) {
+      const T = todayLoad();
+      const s = STORIES[st.hero];
+      const booked = st.book[key(2026, 11, 7)];
+      return `${statusBar(true)}<div class="screen" data-part="scroll">
+        <div class="cover" data-a="story" data-i="${st.hero}" data-part="hero">
+          ${pic(s.img, 'kb')}<div class="vig"></div>
+          ${coverBars(st)}
+          <div class="mast"><img src="brand/verdance-wordmark-white.svg" alt="Verdance"><button class="round glass-dark sm" data-a="toast" data-t="Обращения в студию — на этапе 2" aria-label="Написать в студию">${IC.chat}</button></div>
+          <div class="issue">Неделя 50 · 7–13 декабря</div>
+          <div class="cl"><div class="eyebrow">${s.kicker}</div><h2>${s.title}</h2></div>
+        </div>
+        <div class="leaf">
+          <div class="wk-head"><span class="eyebrow">Эта неделя</span><button class="link eyebrow" data-a="month">Месяц</button></div>
+          <div class="week" data-part="week">${weekHtml(st)}</div>
+          <p class="hint">${T.name}: подойдёт ${T.load} · <button class="link" data-a="rules">как это работает</button></p>
+          <button class="next" data-a="slot" data-i="2">${pic(SLOTS[2].img, 'th')}<span><span class="nm">Пилатес</span><span class="mt">Сегодня, 19:00 · Анна · ${booked ? 'вы записаны' : PLACES(2)}</span></span></button>
+        </div>
+      </div>${monthOverlay()}${tabbar('home')}${overlays()}`;
+    },
+    onboarding(st) {
+      const chips = Array.from({ length: 14 }, (_, k) => {
+        const dt = new Date(TODAY - (13 - k) * DAY);
+        const d = dt.getUTCDate();
+        const w = WD[(dt.getUTCDay() + 6) % 7];
+        const lbl = k === 13 ? 'Сегодня' : k === 12 ? 'Вчера' : w;
+        return `<button class="chip" aria-pressed="${d === st.obDay}" data-a="obday" data-d="${d}" aria-label="${d} ${MONTHS_GEN[dt.getUTCMonth()]}"><span class="w">${lbl}</span><span class="n">${d}</span></button>`;
+      }).join('');
+      return `${statusBar(true)}<div class="ob">
+        <div class="ob-hero">${pic('barre')}<div class="vig"></div>
+          <div class="ob-top"><button class="round glass-dark sm" data-a="toast" data-t="Предыдущий вопрос" aria-label="Назад">${IC.back}</button><div class="progress" aria-label="Шаг 4 из 11"><b></b></div><button class="skip" data-a="toast" data-t="Можно указать позже в профиле">Пропустить</button></div>
+          <div class="eyebrow step">Вопрос 4 из 11</div></div>
+        <div class="ob-card">
+          <div class="ob-q"><h1 class="ob-title">Когда начались последние месячные?</h1>
+          <p class="ob-sub">Подскажем, какая нагрузка подойдёт в разные дни. Тренер увидит это только с вашего разрешения.</p></div>
+          <div class="eyebrow strip-h">Ноябрь — декабрь</div>
+          <div class="strip" data-center>${chips}</div>
+          <div class="ob-fill"></div>
+          <div style="text-align:center;padding:0 0 14px"><button class="link muted" data-a="toast" data-t="Хорошо, спросим через пару дней">Не помню точно</button></div>
+          <div class="ob-cta"><button class="btn" data-a="toast" data-t="Дальше: сколько обычно длится цикл">Дальше</button></div>
+        </div>
+      </div>${overlays()}`;
+    },
+    schedule(st) {
+      const lead = SLOTS[2];
+      const row = (s, i) => `<button class="lrow" data-a="slot" data-i="${i}"><span class="tm">${s.t}</span><span><span class="nm">${s.n}</span><span class="mt">${s.who} · ${s.room} · ${st.mine.has(i) ? 'вы записаны' : PLACES(s.left)}</span></span>${pic(s.img, 'th')}</button>`;
+      return `${statusBar()}<div class="screen" data-part="scroll">
+        <div class="sc-head"><div><div class="eyebrow">Понедельник · 7 декабря</div><h1>Расписание</h1></div><button class="round glass" data-a="toast" data-t="Фильтры: тренер, зал, тип занятия" aria-label="Фильтры">${IC.filter}</button></div>
+        ${daysRow()}
+        <button class="lead" data-a="slot" data-i="2">${pic(lead.img)}<span class="vig"></span><span class="lt"><span class="eyebrow">${lead.t} · ${lead.who} · ${st.mine.has(2) ? 'вы записаны' : PLACES(lead.left)}</span><span class="nm">${lead.n}</span></span></button>
+        <div class="slots">${SLOTS.map((s, i) => (i === 2 ? '' : row(s, i))).join('')}</div>
+      </div>${tabbar('schedule')}${overlays()}`;
+    },
+  };
+
+  const DIRS = { A, B, C, L };
 
   /* ---------- Листы ---------- */
   function bookingSheet(i, st) {
@@ -293,7 +355,7 @@
     const mine = st.mine.has(i);
     const full = s.left === 0 && !mine;
     return `<div class="grab"></div><button class="round glass sm x" data-a="close" aria-label="Закрыть">${IC.close}</button>
-      <div class="carousel">${[0, 1, 2].map(() => '<span class="photo" data-label="фото студии"></span>').join('')}</div>
+      <div class="carousel">${st.dir === 'L' ? SHEET_PHOTOS[s.img].map((x) => pic(x)).join('') : [0, 1, 2].map(() => '<span class="photo" data-label="фото студии"></span>').join('')}</div>
       <h3>${s.n}</h3><div class="sub">Сегодня, ${s.t} · ${s.dur} мин</div>
       <div class="facts"><span>${s.who}</span><span>${s.room}</span><span>${PLACES(s.left)}</span></div>
       ${full || mine ? '' : `<div class="payline"><span>Абонемент · осталось 4 из 8</span><span class="muted">спишется 1</span></div>`}
@@ -325,8 +387,15 @@
       <button class="btn" data-a="close">Понятно</button>`;
 
   /* ---------- Просмотр истории ---------- */
-  function viewerHtml(i) {
+  function viewerHtml(i, dir) {
     const s = STORIES[i];
+    if (dir === 'L') {
+      return `${pic(s.img, 'vph')}<div class="shade"></div>
+      <div class="bars">${STORIES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}"><b></b></i>`).join('')}</div>
+      <div class="vtop"><span class="who"><img src="brand/verdance-mark-gold.svg" alt="">Verdance</span><button class="round glass-dark sm" data-a="vclose" aria-label="Закрыть историю">${IC.close}</button></div>
+      <div class="zone l" data-a="vprev" aria-label="Предыдущая история"></div><div class="zone r" data-a="vnext" aria-label="Следующая история"></div>
+      <div class="vtxt"><div class="eyebrow">${s.kicker}</div><h3>${s.title}</h3><p>${s.text}</p><button class="btn" data-a="vcta">${s.cta}</button></div>`;
+    }
     return `<span class="photo vph" data-label="фото студии" style="background:${s.tone}"></span><div class="shade"></div>
       <div class="bars">${STORIES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}"><b></b></i>`).join('')}</div>
       <div class="vtop"><span>Verdance · ${s.cap}</span><button class="round glass-dark sm" data-a="vclose" aria-label="Закрыть историю">${IC.close}</button></div>
@@ -347,6 +416,10 @@
     ph.className = `phone dir-${st.dir}`;
     ph.innerHTML = DIRS[st.dir][st.screen](st);
     ph.querySelectorAll('[data-wheel]').forEach(initWheel);
+    ph.querySelectorAll('[data-center]').forEach((el) => {
+      const s = el.querySelector('[aria-pressed="true"]');
+      el.scrollLeft = s ? s.offsetLeft - (el.clientWidth - s.offsetWidth) / 2 : el.scrollWidth;
+    });
   }
   const part = (ph, n) => ph.querySelector(`[data-part="${n}"]`);
   function openSheet(ph, html) {
@@ -377,7 +450,7 @@
     st.story = i;
     st.seen.add(i);
     const v = part(ph, 'viewer');
-    v.innerHTML = viewerHtml(i);
+    v.innerHTML = viewerHtml(i, st.dir);
     v.classList.add('open');
     const cur = v.querySelector('.bars i.cur b');
     cur?.addEventListener('animationend', () => step(ph, 1));
@@ -473,16 +546,21 @@
   function heroTick() {
     PHONES.forEach((ph) => {
       const st = ph._st;
-      if (st.dir !== 'B' || st.screen !== 'home' || st.story >= 0) return;
+      if ((st.dir !== 'B' && st.dir !== 'L') || st.screen !== 'home' || st.story >= 0) return;
       if (part(ph, 'sheet')?.classList.contains('open') || part(ph, 'month')?.classList.contains('open')) return;
       st.hero = (st.hero + 1) % STORIES.length;
       const s = STORIES[st.hero];
       const h = part(ph, 'hero');
       if (!h) return;
       h.dataset.i = st.hero;
-      h.querySelector('.photo').style.background = s.tone;
+      if (st.dir === 'L') {
+        h.querySelector('.photo').style.backgroundImage = `url(photos/${s.img}.jpg)`;
+        h.querySelector('.cl .eyebrow').textContent = s.kicker;
+      } else {
+        h.querySelector('.photo').style.background = s.tone;
+        h.querySelector('p').textContent = s.sub;
+      }
       h.querySelector('h2').textContent = s.title;
-      h.querySelector('p').textContent = s.sub;
       h.querySelectorAll('.bars i').forEach((b, k) => b.classList.toggle('on', k === st.hero));
     });
   }
@@ -551,13 +629,20 @@
       ['Отличие', 'механика Flo и вовлечение: варианты-строки в онбординге, фильтр «Подходит сейчас», маскот'],
     ],
   };
-  const NAMES = { A: ['А · Тишина', 'бумага, антиква, воздух'], B: ['Б · Витрина', 'фото-герой и движение'], C: ['В · Ритм', 'день, фазы, маскот'] };
+  NOTES.L = [
+    ['Идея', 'обложка журнала: история студии — фото на весь экран, сверху белая надпись логотипа и номер недели, снизу заголовок-антиква; под обложкой — светлый лист с неделей'],
+    ['Цвета', 'текст — почти чёрный с бордовым; акцент — тёмный бордовый с глянцем (кнопка, выбранный день); месячные — заливка бордовым; «Пик» — лесной зелёный; золото — только кольца и знак в историях'],
+    ['Шрифт', 'Cormorant Garamond в заголовках (крупно, светлый вес), Onest в тексте; надписи-«рубрики» — капсом с разрядкой'],
+    ['Форма', 'фото на весь экран, лист 28, превью 18; тёмное стекло на фото, светлое — на таб-баре и листах'],
+    ['Фото', 'из презентации студии — временно; перед запуском заменить собственной съёмкой с согласием моделей'],
+  ];
+  const NAMES = { L: ['Б · Глянец', 'обложка журнала'], A: ['А · Тишина', 'бумага, антиква, воздух'], B: ['Б · Витрина', 'фото-герой и движение'], C: ['В · Ритм', 'день, фазы, маскот'] };
   const SCREENS = [['home', 'Главная'], ['onboarding', 'Онбординг'], ['schedule', 'Расписание']];
 
   function buildCompare(screen) {
     const cols = document.getElementById('cols');
     cols.innerHTML = '';
-    PHONES.length = 0;
+    for (let k = PHONES.length - 1; k >= 0; k--) if (cols.contains(PHONES[k]) || !PHONES[k].isConnected) PHONES.splice(k, 1);
     ['A', 'B', 'C'].forEach((d) => {
       const col = document.createElement('section');
       col.className = 'col' + (screen === 'all' ? ' stack' : '');
@@ -577,6 +662,25 @@
     fit();
   }
 
+  function buildOwner() {
+    const box = document.getElementById('owner-cols');
+    if (!box) return;
+    SCREENS.forEach(([s, label], k) => {
+      const col = document.createElement('section');
+      col.className = 'col';
+      col.innerHTML = `<h2>${label}</h2><div class="tag">${['обложка недели, неделя и ближайшее', 'фото-обложка и полоса последних дней', 'главное занятие — фото, остальные — строки'][k]}</div>`;
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      col.appendChild(stage);
+      box.appendChild(col);
+      mount(stage, 'L', s);
+    });
+    const ul = document.createElement('ul');
+    ul.className = 'notes owner-notes';
+    ul.innerHTML = NOTES.L.map(([k, v]) => `<li><b>${k}.</b> ${v}</li>`).join('');
+    box.after(ul);
+  }
+
   /* Контраст WCAG — считается из тех же токенов, что и экраны */
   const lum = (hex) => {
     const c = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -592,7 +696,7 @@
       ['Кнопка: текст на акценте', '--on-accent', '--accent', 4.5], ['Месячные: цифра на заливке', '--on-period', '--period', 4.5],
       ['Прогноз: цифра на фоне', '--forecast', '--bg', 4.5], ['Фаза «Пик»: цифра на фоне', '--peak', '--bg', 4.5], ['Метка записи на фоне', '--booking', '--bg', 3],
     ];
-    ['A', 'B', 'C'].forEach((d) => {
+    ['L', 'A', 'B', 'C'].forEach((d) => {
       probe.className = `dir-${d}`;
       const cs = getComputedStyle(probe);
       const v = (n) => cs.getPropertyValue(n).trim();
@@ -617,6 +721,7 @@
     sw.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     buildCompare(b.dataset.s);
   });
+  buildOwner();
   buildCompare(params.get('compare') || 'home');
   contrastTable();
   if (params.has('only')) { document.body.classList.add('only'); params.get('only').split(',').forEach((id) => document.getElementById(id)?.classList.add('keep')); }
