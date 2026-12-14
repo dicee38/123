@@ -392,7 +392,7 @@
     if (dir === 'L') {
       return `${pic(s.img, 'vph')}<div class="shade"></div>
       <div class="bars">${STORIES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}"><b></b></i>`).join('')}</div>
-      <div class="vtop"><span class="who"><img src="brand/verdance-mark-gold.svg" alt="">Verdance</span><button class="round glass-dark sm" data-a="vclose" aria-label="Закрыть историю">${IC.close}</button></div>
+      <div class="vtop"><span class="who"><img src="brand/verdance-mark-${document.body.dataset.palette === 'forest' ? 'white' : 'gold'}.svg" alt="">Verdance</span><button class="round glass-dark sm" data-a="vclose" aria-label="Закрыть историю">${IC.close}</button></div>
       <div class="zone l" data-a="vprev" aria-label="Предыдущая история"></div><div class="zone r" data-a="vnext" aria-label="Следующая история"></div>
       <div class="vtxt"><div class="eyebrow">${s.kicker}</div><h3>${s.title}</h3><p>${s.text}</p><button class="btn" data-a="vcta">${s.cta}</button></div>`;
     }
@@ -711,6 +711,24 @@
     });
     probe.remove();
     document.getElementById('contrast').innerHTML = `<table class="contrast"><thead><tr><th>Направление</th><th>Пара</th><th>Образец</th><th>Цвета</th><th>Контраст</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  }
+
+  if (document.body.dataset.palette === 'forest') {
+    for (const [screen, label] of SCREENS) {
+      const col = document.createElement('section');
+      col.className = 'col';
+      const heading = document.createElement('h2');
+      heading.textContent = label;
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      col.append(heading, stage);
+      document.getElementById('forest-screens').append(col);
+      mount(stage, 'L', screen);
+    }
+    fit();
+    addEventListener('resize', fit);
+    setInterval(heroTick, 5000);
+    return;
   }
 
   const sw = document.getElementById('switch');

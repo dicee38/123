@@ -1,0 +1,73 @@
+/* Палитра Figma Verdance, страница «Концепция». */
+:root { --burgundy: #4a151c; --burgundy-deep: #3d0f1a; --forest: #1e4213; --gold: #444444; --gold-light: #444444; --brown: #070708; }
+body.page { background: #f1f1f1; color: #070708; }
+.page-head h1 { color: #3d0f1a; }
+.page-head p { color: #444444; }
+.switch button { color: #444444; }
+.switch button[aria-pressed="true"] { color: #3d0f1a; }
+.col > h2 { color: #3d0f1a; }
+.col .tag { color: #444444; }
+.notes { color: #070708; }
+.notes li { border-top: 1px solid #e8e8e8; }
+.notes b { color: #070708; }
+.section { border-top: 1px solid #e8e8e8; }
+.section > h2 { color: #3d0f1a; }
+.section > p { color: #444444; }
+.font-row { border-top: 1px solid #e8e8e8; }
+.font-row .meta b { color: #070708; }
+.font-row .meta span { color: #444444; }
+.font-row .meta em { color: #ffffff; background: #4a151c; }
+.specimen .w { color: #1e4213; }
+.specimen .h { color: #3d0f1a; }
+.specimen .s { color: #3d0f1a; }
+.specimen .n { color: #070708; }
+.contrast th, .contrast td { border-top: 1px solid #e8e8e8; }
+.contrast td.ok { color: #1e4213; }
+.contrast td.bad { color: #4a151c; }
+.swatches span { color: #444444; }
+.phone { box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 60px rgba(30,66,19,.12); }
+body.shot { background: #ffffff; }
+.sb.light { color: #ffffff; }
+.glass-dark { background: rgba(0,0,0,.22); color: #ffffff; }
+.glass-dark.round { color: #ffffff; }
+.tabbar button[aria-current="page"] { box-shadow: inset 0 1px 0 #ffffff, 0 1px 6px rgba(0,0,0,.06); }
+.viewer.open ~ .home-ind { background: #ffffff; }
+.scrim { background: rgba(0,0,0,.16); }
+.viewer { background: #070708; color: #ffffff; }
+.viewer .bars i b { background: #ffffff; }
+.viewer .shade { background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+.viewer .btn { background: #ffffff; color: #070708; }
+.seg button[aria-pressed="true"] { background: #ffffff; }
+.opt .chk { box-shadow: inset 0 0 0 1.5px #e8e8e8; }
+.opt[aria-checked="true"] .chk { color: #ffffff; }
+.toggle::after { background: #ffffff; }
+.toggle[aria-checked="false"] { background: #e8e8e8; }
+.dir-L { --bg: #ffffff; --surface: #f1f1f1; --ink: #070708; --muted: #444444; --line: #f1f1f1; --accent: #3d0f1a; --on-accent: #ffffff; --period: #4a151c; --on-period: #ffffff; --forecast: #4a151c; --peak: #1e4213; --booking: #3d0f1a; --ring: linear-gradient(140deg, #e8e8e8, #444444 50%, #444444); --photo: #e8e8e8; --photo-ink: #444444; --glass: rgba(255,255,255,.58); --glass-strong: rgba(255,255,255,.84); --glass-edge: rgba(255,255,255,.72); --shadow: 0 12px 34px rgba(0,0,0,.12); }
+.dir-L .btn { background: linear-gradient(180deg, #4a151c 0%, #3d0f1a 52%, #4a151c 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(0,0,0,.25), 0 10px 22px rgba(30,66,19,.26); }
+.dir-L .viewer .btn { background: linear-gradient(180deg, #ffffff, #f1f1f1); box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(0,0,0,.25); }
+.dir-L .fab-edit { background: linear-gradient(180deg, #4a151c, #3d0f1a 52%, #4a151c); }
+.dir-L .cover { color: #ffffff; }
+.dir-L .vig { background: linear-gradient(to bottom, rgba(0,0,0,.48) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.62) 100%); }
+.dir-L .cover .bars i.on { background: #ffffff; }
+.dir-L .day.period .n { background: radial-gradient(120% 90% at 30% 20%, #4a151c 0%, #4a151c 55%, #4a151c 100%); }
+.dir-L .viewer .who img { background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px rgba(0,0,0,.6); }
+.dir-L .viewer .shade { background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0)); }
+.dir-L .ob-hero { color: #ffffff; }
+.dir-L .ob-hero .progress b { background: #ffffff; }
+.dir-L .ob-hero .skip { color: #ffffff; }
+.dir-L .chip[aria-pressed="true"] { background: linear-gradient(180deg, #4a151c, #3d0f1a 52%, #4a151c); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 18px rgba(30,66,19,.22); }
+.dir-L .lead { color: #ffffff; }
+.dir-L .lead .vig { background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0) 60%); }
+.dir-L .viewer .shade { background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 42%, rgba(0,0,0,.8) 100%); }
+.dir-L { --accent: #1e4213; --booking: #1e4213; --period: #4a151c; --forecast: #4a151c; --peak: #3d0f1a; }
+.dir-L .tabbar { background: #1e4213; border-color: #1e4213; }
+.dir-L .tabbar button { color: #ffffff; }
+.dir-L .tabbar button[aria-current="page"] { color: #1e4213; background: #ffffff; }
+.dir-L .btn:not(.done), .dir-L .fab-edit, .dir-L .chip[aria-pressed="true"] { background: #1e4213; color: #ffffff; }
+.dir-L .wk-head, .dir-L .wk-head .link, .dir-L .sc-head h1,
+.dir-L .next .nm, .dir-L .lrow .tm, .dir-L .ob-title { color: #1e4213; }
+.dir-L .days button[aria-pressed="true"] { color: #1e4213; box-shadow: inset 0 -2px #1e4213; }
+.dir-L .cover .vig { background: linear-gradient(to top, rgba(30,66,19,.9), transparent 55%, rgba(0,0,0,.45)); }
+.page-head h1, .col > h2, .page-head a { color: #1e4213; }
+.col > h2 { margin-bottom: 12px; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0,390px); justify-content: center; } }
