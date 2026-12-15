@@ -1,0 +1,38 @@
+.phone .access{height:100%;overflow:auto;background:white;overscroll-behavior:contain;color:#251a1d;--w:#57142a}
+.phone .access.welcome,.asky{position:relative;background:linear-gradient(180deg,#10030775,transparent 58%,#16050885),url(../../../photos/barre.jpg) center 38%/cover}
+.phone .access.welcome{display:flex;flex-direction:column;justify-content:space-between;padding:max(15dvh,75px) 14px max(21px,env(safe-area-inset-bottom));background-position:62% 44%}
+.aword{display:block;width:45%;max-width:180px;margin:auto}
+.welcome .aword{width:72%;max-width:280px;margin:0 auto;filter:drop-shadow(0 1px 5px #0006)}
+.adock{padding:27px 19px 20px;text-align:center;border-radius:33px;background:linear-gradient(140deg,#ffffff4a,#ffffff19),#1e0f1740;border:1px solid #fff7;box-shadow:inset 0 1px 1px #fff7,0 12px 34px #18031730;backdrop-filter:blur(23px);-webkit-backdrop-filter:blur(23px)}
+.phone .access h1,.phone .exitpanel h3{margin:0 0 15px;font:400 clamp(32px,9vw,40px)/1.08 var(--head);overflow-wrap:anywhere}
+.phone .welcome h1{color:white;font-size:clamp(25px,7vw,32px);margin-bottom:24px}
+.phone .access .btn,.phone .exitpanel .btn,.phone .asecond{width:100%;margin:0;min-height:54px;font:500 16px Onest,sans-serif;border-radius:35px}
+.phone .asecond{background:#ffffffbe;color:#56152a;box-shadow:var(--shine);border:1px solid #fffc;margin-top:12px}
+.phone .access:not(.welcome) .asecond{background:#f4f3f2}
+.asky{height:clamp(144px,30dvh,300px);display:flex;align-items:center;padding-top:18px;background-position:center 36%}
+.phone .aback{position:absolute;left:18px;top:max(53px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:white;background:#2c1a2338;border:1px solid #fff7}
+.apaper{position:relative;margin-top:-30px;padding:31px clamp(19px,6vw,33px) max(35px,env(safe-area-inset-bottom));background:white;border-radius:30px 30px 0 0}
+.phone .access p,.phone .exitpanel p{font-size:15px;line-height:1.5;color:#65595b;margin:0 0 23px}
+.phone .af{display:block;font-size:14px;font-weight:500;margin:0 0 17px}
+.phone .af input{display:block;width:100%;padding:0 16px;border:1px solid #e7e2e1;background:linear-gradient(150deg,#f6f5f4,#fdfcfc);border-radius:17px;font:400 16px Onest,sans-serif;height:55px;margin-top:8px;color:#271c1e}
+.phone .af input:focus{outline:2px solid #6c223a;outline-offset:1px}
+.phone .access #otp{text-align:center;font-size:24px;letter-spacing:.42em;padding-left:1em;font-variant-numeric:tabular-nums}
+.trial{display:block;color:#36543c;font-size:13px;margin:-6px 0 22px}
+.phone .access .al{display:block;min-height:44px;margin:7px auto 0;color:#631834;border:none;background:none;font:500 14px Onest,sans-serif}
+.phone .al:disabled{color:#73696a}
+.aswitch{text-align:center;border-top:1px solid #eee9e6;padding-top:13px;margin-top:21px;font-size:14px;color:#695c60}
+.phone .aswitch .al{display:inline;margin:0}
+.phone :is(.access,.exitpanel) [data-feedback]:not(:empty){font:500 14px/1.45 Onest,sans-serif;color:#91253a;margin:0 0 14px}
+.access summary{padding:17px 0;border-bottom:1px solid #e8e4e0;font-size:15px;cursor:pointer}
+.acheck{display:flex;align-items:flex-start;gap:12px;margin:24px 0;font-size:14px;line-height:1.45}
+.acheck input{flex:none;width:21px;height:21px;margin:0;accent-color:#305340}
+.phone .exitpanel{text-align:center;padding:8px 0 4px;display:flex;flex-direction:column}
+.phone .exitpanel h3{font-size:clamp(26px,7.6vw,35px)}
+.phone .exitpanel .asecond{margin:0 0 10px}
+.phone .exitpanel .btn{order:1}
+@media(max-height:650px){.phone .apaper{padding-top:20px}.phone .asky{height:140px}.phone .af{margin-bottom:11px}.phone .af input{height:47px}.aswitch{margin-top:8px;padding-top:4px}}
+.phone .access .al,.phone .access button,.phone .exitpanel button{cursor:pointer}
+.phone .access :disabled{cursor:default}
+.phone .access .af input::placeholder{color:#786b71}
+.phone .access .af input{min-width:0}
+.phone .access .btn:disabled{opacity:.7}

@@ -1,0 +1,44 @@
+.rr button{padding:0;border:0;background:none;cursor:pointer;appearance:none}.rr dialog button.btn{background:linear-gradient(#681e28,#3d0f1a)}
+.phone .flow[data-view=progress]{padding:60px 20px 130px;position:relative}
+.phone .flow[data-view=progress] h1{font-size:41px;margin:6px 0 18px}
+.rr button,.rr{color:var(--ink);font:inherit;text-align:left}
+.rr .simulate{position:absolute;top:66px;right:20px;min-height:44px;font-size:13px;font-weight:500;color:#681e28}
+.rr .goal{display:flex;width:100%;position:relative;align-items:center;justify-content:space-between;overflow:hidden;padding:24px 16px 22px 21px;min-height:197px;border-radius:24px;color:white;background:linear-gradient(90deg,#140c0fd9,#20171a56 80%),linear-gradient(0deg,#170d0f7a,transparent),url(../../../photos/aerial.jpg) center 46%/cover}
+.rr small{display:block;font:500 10px/1.45 Onest,sans-serif;letter-spacing:1.55px;text-transform:uppercase}
+.rr .goal strong{display:block;font:400 clamp(29px,8.5vw,36px)/1.04 var(--head);margin:29px 0 9px}
+.rr .goal em{font:400 13px/1.4 var(--body)}
+.rr .dial{flex:none;width:36%;max-width:118px;position:relative;display:grid;place-items:center}
+.rr .dial svg{width:100%;transform:rotate(-90deg);overflow:visible}
+.rr .dial b{position:absolute;font:400 29px var(--head)}
+.rr .dial circle:last-child{animation:arc .85s ease-out}
+@keyframes arc{from{stroke-dashoffset:var(--old)}}
+.rr .numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 25px}
+.rr .numbers button{text-align:center}
+.rr .numbers button+button{border-left:1px solid #e8e4df}
+.rr .numbers b{display:block;font:400 34px/1.1 var(--head);color:#541421;margin-bottom:4px}
+.rr .numbers span{font-size:12px;color:#625854}
+.rr h3,.flow .rr h3{margin:0;font:400 28px/1.1 var(--head)}
+.rr header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rr header button,.rr header span{font-size:13px;color:#681e28;min-height:44px;display:flex;align-items:center}
+.rr .awards{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 17px;gap:4px}
+.rr .awards button{text-align:center;min-width:0;font-size:13px}
+.rr .coin{width:min(77px,22vw);aspect-ratio:1;display:grid;place-items:center;margin:auto auto 10px;background:linear-gradient(140deg,#476036,#082a1d);color:#f3d09b;border-radius:50%;box-shadow:0 6px 14px #162b1814;outline:1px solid #efcc978c;outline-offset:-5px}
+.rr .coin.red{background:linear-gradient(140deg,#863747,#380b17)}
+.rr .coin.lock{background:#f8f6f2;color:#8b7b63;outline-color:#ddd2c0}
+.rr .coin svg,.rr .coin img{width:58%;height:auto}
+.rr .awards em{display:block;font:400 12px var(--body);color:#746961;margin-top:3px}
+.rr .record{display:block;width:100%;padding:16px 0 21px;border-top:1px solid #ebe7e1;border-bottom:1px solid #ebe7e1;margin-bottom:15px}
+.rr .strip{display:flex;gap:4px;margin-top:11px}
+.rr .strip i{height:5px;border-radius:4px;background:#ece8e1;flex:1}
+.rr .strip i.hit{background:#234728}
+.rr .record strong{font:400 22px var(--head)}
+.rr .record em{font:400 14px var(--body);float:right;color:#1e4213}
+.rr .sub{font-size:13px;line-height:1.5;color:#695c59;margin:6px 0}
+.rr dialog{margin:auto;border:0;border-radius:23px;padding:27px 22px;width:min(345px,90%);text-align:center;color:#23171a;background:white}
+.rr dialog h3{margin:16px auto 10px}
+.rr dialog::backdrop{background:#13091277}
+.rr dialog .btn{width:100%;text-align:center;margin-top:18px;color:white}
+.rr .won{animation:won .7s ease-out}
+@keyframes won{0%{transform:scale(.75)}55%{transform:scale(1.12);box-shadow:0 0 0 9px #dfbc8133}}
+@media(max-width:355px){.phone .flow[data-view=progress] h1{font-size:33px}.rr .simulate{top:61px;font-size:12px}.rr .goal{padding:18px 12px}.rr .numbers span,.rr .awards button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.rr *{animation:none!important}}

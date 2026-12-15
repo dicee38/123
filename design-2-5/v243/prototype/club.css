@@ -1,0 +1,22 @@
+.dir-L .forest,.member .pass {position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 0%,#496537,transparent 65%),linear-gradient(125deg,#1e4213,#0b281c 88%);color:#fffaf0}
+.dir-L .forest {position:absolute;inset:0}
+.threads{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e6c286;stroke-width:.7;opacity:.5}
+.emblem{position:absolute;width:118px;top:143px;left:136px;filter:drop-shadow(0 3px 4px #0f201d66)}
+.viewer .forest .emblem{top:29%;width:166px;left:112px}
+.member.screen{padding:80px 20px 120px}
+.member h1{font:400 44px/1 var(--head);margin:10px 0 24px}
+.member .pass{border-radius:21px;height:213px;box-shadow:0 12px 25px #152b1524,inset 0 0 0 1px #fff2}
+.pass .threads{width:125%;left:-10%;opacity:.39;transform:rotate(-9deg)}
+.pass .emblem{left:auto;right:17px;width:99px;top:54px}
+.pass .word{position:absolute;width:128px;left:20px;top:20px}
+.passname,.serial{position:absolute;left:20px;bottom:40px;font:400 25px var(--head)}
+.serial{bottom:18px;font:13px var(--body);letter-spacing:.14em;color:#ebce9d}
+.balance{margin:38px 0 26px}
+.member .eyebrow,.term,.member details{color:var(--muted)}
+.member h2{margin:10px 0 16px;font:400 33px/1 var(--head)}
+.ticks{display:flex;gap:5px;margin-bottom:12px}
+.ticks i{height:5px;flex:1;background:#e6dfd6;border-radius:4px}
+.ticks .left{background:#1e4213}
+.term,.member details{font-size:14px;line-height:1.55}
+.member details{margin-top:22px;border-top:1px solid var(--line)}
+.member summary{cursor:pointer;padding:14px 0;color:var(--ink)}
