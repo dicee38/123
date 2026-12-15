@@ -1,0 +1,47 @@
+.phone{--shine:inset 0 1px 1px #fff,inset 1px 0 1px #fffd,inset -1px -1px 2px #ffffff99,0 1px 2px #29171210,0 8px 26px #331e2414;--lens:linear-gradient(125deg,#ffffffda,#ffffff66 54%,#ffffffb0);--frost:blur(22px) saturate(140%)}
+.phone.dir-L :is(.tabbar.glass,.round.glass,.sheet,.pass23,.week23,.rr dialog){
+ background:var(--lens),#ffffff66;box-shadow:var(--shine);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.phone.dir-L .tabbar.glass{background:var(--lens),#ffffff80}
+.phone.dir-L .tabbar button[aria-current]{background:linear-gradient(145deg,#fff,#68152e0f);box-shadow:var(--shine);color:#61172c}
+.phone.dir-L :is(.btn,.rr .goal,.relief23){box-shadow:inset 0 1px 2px #ffffff7a,inset 0 -2px 4px #18040830,0 6px 16px #2c102414}
+.phone.dir-L .guard23{background:linear-gradient(120deg,#f9fcf6eb,#dfe9dbad);box-shadow:var(--shine)}
+.phone.dir-L .rr .dial,.phone.dir-L .glass-dark{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px #ffffff85,inset 0 -1px 2px #fff3,0 4px 12px #0001}
+.phone.dir-L .sheet{background:var(--lens),#ffffffa8}
+.phone.dir-L [data-a=filters]{position:relative;background:linear-gradient(135deg,#fff,#f3eeef)}
+.phone [data-a=filters]:not([data-count="0"]):after{content:attr(data-count);position:absolute;right:-2px;top:-3px;background:#61172c;color:white;font:600 11px/19px Onest,sans-serif;width:19px;border-radius:20px}
+.phone.dir-L .sheet:has(.fh){display:flex;flex-direction:column;max-height:calc(100dvh - 57px);padding:10px 18px max(19px,env(safe-area-inset-bottom));background:linear-gradient(125deg,#ffffffed,#ffffffad 52%,#fffefdf2);backdrop-filter:blur(28px) saturate(125%);-webkit-backdrop-filter:blur(28px) saturate(125%);overflow:hidden}
+.phone .sheet:has(.fh) .grab{margin:0 auto 8px;flex-shrink:0}
+.phone .fh,.phone .ff>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.phone .fh h3{margin:0;font:400 36px/1.2 var(--head)}
+.phone .fh{padding:4px 2px 10px}
+.phone .choices{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -12px;padding:7px 12px 12px}
+.phone .fg{border:0;padding:0;margin:0;min-width:0}
+.phone .fg+.fg{margin-top:20px}
+.phone .fg legend{font-weight:600;font-size:15px;margin-bottom:9px;padding:0}
+.phone .fg>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone .who>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+.phone .room>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.phone .fg button{display:flex;align-items:center;justify-content:center;gap:8px;font:500 14px/1.3 Onest,sans-serif;min-height:44px;background:var(--lens);color:#291f22;border:1px solid #fff9;border-radius:24px;padding:5px;box-shadow:inset 0 1px 1px #fff,0 3px 9px #2810140c;overflow-wrap:anywhere}
+.phone .fg.n button{justify-content:start;padding:7px;border-radius:18px;text-align:left}
+.phone .fg img{width:37px;height:40px;border-radius:12px;object-fit:cover}
+.phone .fg button[aria-pressed=true]{color:white;background:linear-gradient(150deg,#41654d,#15372b);box-shadow:inset 0 1px 2px #fff6,0 4px 9px #132f241e}
+.phone .ff [role=status]{font-size:13px;text-align:center;padding:8px 0 13px;color:#433737}
+.phone .ff .btn{flex:1;margin:0;min-height:50px}
+.phone .ff [data-a=clear-filter]{color:#541429;min-height:44px;font-size:15px;padding:0 10px}
+.phone .ff button:disabled{opacity:.55}
+@media(max-width:365px){.phone .fg button{font-size:12px;gap:5px}.phone .fg img{width:27px;height:34px}.phone.dir-L .sheet:has(.fh){padding-inline:13px}}
+.phone .ff [data-a=clear-filter]{border:none;background:none;opacity:1}.phone .ff [data-a=clear-filter]:disabled{color:#766a6c}.phone .fg button,.phone .ff button{cursor:pointer}
+.phone.dir-L .rr .dial{border-radius:50%;background:linear-gradient(135deg,#ffffff22,transparent 58%,#ffffff0d)}
+.phone.dir-L .head23 button{background:linear-gradient(135deg,white,#f1eeed);box-shadow:var(--shine)}
+.phone.dir-L .tabbar.glass{box-shadow:var(--shine),inset 0 -3px 6px #4828370a,0 10px 24px #2917120b}
+@media(max-height:620px){
+.phone .fg+.fg{margin-top:11px}
+.phone .fg legend{margin-bottom:5px}
+.phone .ff [role=status]{padding:4px 0 7px}
+.phone .fh{padding-block:0 6px}
+.phone .choices{padding-block:4px 8px}
+.phone .fh h3{font-size:30px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.phone.dir-L :is(.tabbar.glass,.sheet,.sheet:has(.fh),.rr dialog){background:#fffffff7}
+}

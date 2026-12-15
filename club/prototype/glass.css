@@ -1,0 +1,17 @@
+.phone .glassTop{position:absolute;inset:0 0 auto;z-index:21;pointer-events:none;height:calc(147px - 34px * var(--compact) + var(--safe));color:white;}
+ .phone .glassTop~.screen>.cover{position:sticky;top:-50px;z-index:0}
+.phone .glassTop~.screen>.leaf{z-index:1;box-shadow:0 180px 0 white}
+.glassTop~.screen>.cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:10;opacity:var(--frost);
+ background:linear-gradient(115deg,#ffffff26,transparent 35%,transparent 68%,#ffffff18),linear-gradient(0deg,#ffffff21,transparent 7%);
+ -webkit-backdrop-filter:blur(14px) brightness(.77);
+ backdrop-filter:blur(14px) brightness(.77);
+ box-shadow:inset 0 -1px 0 #ffffff9e,inset 0 -3px 6px #ffffff18,inset 1px 0 1px #ffffff24,inset -1px 0 1px #ffffff24,0 1px 4px #0001}
+.phone .glassTop .mast{top:calc(72px + var(--safe) - 24px * var(--compact))}
+.phone .glassTop .mast img{height:calc(21px - 2px * var(--compact));filter:drop-shadow(0 1px 5px #0005)}
+.phone .glassTop .mast .round{position:absolute;top:0;right:max(16px,env(safe-area-inset-right));pointer-events:auto;display:grid;place-items:center}
+.phone .glassTop .issue{top:calc(118px + var(--safe) - 32px * var(--compact));text-shadow:0 1px 5px #0007}
+.phone .glassTop~.screen .leaf{min-height:calc(100dvh - 113px - var(--safe) - 120px - env(safe-area-inset-bottom,0px))}
+.phone .glassTop~.screen .bars{top:calc(56px + var(--safe))}
+.phone .glassTop~.screen{scroll-padding-top:calc(115px + var(--safe))}
+.phone.dir-L{--safe:max(0px,calc(env(safe-area-inset-top,0px) - 28px))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glassTop~.screen>.cover:after{background:#0005}}

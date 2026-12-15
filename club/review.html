@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VÉRDANCE · Вход и регистрация</title>
+<style>@font-face{font-family:vd;src:url(../v5.1/fonts/VERDANCE-Display-Regular.woff2)}body{max-width:760px;margin:auto;padding:40px 22px 65px;color:#29181d;font:16px/1.5 system-ui;background:#fff}img{width:140px}h1,h2{font:400 clamp(32px,6vw,50px)/1.1 vd;margin:35px 0 16px}h2{font-size:30px}a{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #eae6e3;text-decoration:none;color:#56132b;gap:12px}a:after{content:'↗'}a:hover{color:#225f47}small{display:block;color:#705f61;font-size:14px}b{color:#1b503a}</style>
+<img alt="VÉRDANCE" src="../brand/verdance-wordmark-burgundy.svg"><h1>Сценарии демо</h1>
+<p>Демокод <b>246810</b> подходит для всех этапов. Номер для проверки <b>+7 000 123-45-67</b>. В примерах ошибок используйте готовые данные. Письма и сообщения не отправляются.</p>
+<script>
+for(const [title,items] of Object.entries({
+'Основные экраны':[['Приветствие','welcome'],['Вход по телефону','contact'],['Создание аккаунта','contact&intent=register'],['Ввод кода','code','Для ошибки введите 111111 три раза.'],['Подтверждение почты','code&intent=register&step=email'],['Документы и согласия','agreements'],['Новое устройство','device-check'],['Сессия истекла','expired']],
+'Восстановление':[['Выбор способа','recover'],['Привязанная почта','code&step=reserve'],['Резервный код','code&step=backup'],['Помощь студии','studio-recovery'],['Обращение создано','recovery-result'],['Доступ восстановлен','access-restored']],
+'Ошибки и ожидание':[['Код просрочен','code&case=expired-code','Запросите новый код.'],...Object.entries({'offline-auth':'Нет сети',channel:'Канал недоступен',unknown:'Номер не найден',duplicate:'Повторная регистрация',limit:'Лимит запросов',slow:'Медленный ответ','new-device':'Вход с нового устройства'}).map(([k,v])=>[v,'contact&sampleAuth=1&case='+k+(k==='duplicate'?'&intent=register':''),'Нажмите «Получить код».'])],
+'Выход':[['Подтверждение выхода','logout'],['Ошибка выхода','logout&case=offline-logout','Нажмите «Выйти», затем повторите.']]
+})){document.body.insertAdjacentHTML('beforeend','<h2>'+title+'</h2>'+items.map(([t,l,h])=>'<a href="./?entry='+l+'"><span>'+t+(h?'<small>'+h+'</small>':'')+'</span></a>').join(''))}
+</script>
+<h2>Клуб</h2><script>
+for(const [name,q] of Object.entries({'Главная':'screen=home','Вторая история':'screen=home&hero=1&state=story','Карта':'screen=profile','Безлимит':'screen=profile&purchase=unlimited','Выбор покупки':'screen=schedule&state=open&purchase=multiple','Пустой день':'screen=schedule&date=2026-12-10','Запись ещё закрыта':'screen=schedule&session=2026-12-21T1030-studio','Прогресс':'entry=progress','Защита серии':'entry=pause','Чат':'screen=home&chat=1','Настройки':'entry=settings','Приватность':'entry=privacy','Ошибка сети':'screen=schedule&state=open&case=offline','Поздняя отмена':'screen=schedule&state=cancel&case=late'})){
+ const a=document.createElement('a');a.textContent=name;a.href='./?'+q;document.body.append(a)
+}
+</script></html>
