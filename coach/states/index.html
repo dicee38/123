@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VÉRDANCE Coach 1.3 · Состояния</title><link rel=stylesheet href="catalog.css">
+<header><div><small>VÉRDANCE · ДЕМО</small><h1>Coach 1.3</h1></div><div class=line><a href="../?screen=widgets">Виджеты</a><a class=cta href="../">Открыть Coach</a></div></header>
+<main><section><label>Поиск по 103 состояниям<br><input id="q" type=search placeholder="Группа, часы, C04…"></label><div id="items"></div></section>
+<section><div id="device"><iframe id="app" title="Интерактивный Coach"></iframe></div></section>
+<aside><small id="id"></small><h2 id="title"></h2><a id="direct">Развернуть состояние</a><p>Здесь каждый пример открывается заново. Для проверки сохранения данных используйте «Открыть Coach» вверху. Только вымышленные сведения.</p><div id="access" hidden><p>Расширение Пеппер. Проверьте пожелание в открытой карточке и вызовите событие.</p><button class=cta id="trigger">Применить событие</button><p role=status id="state"></p></div>
+<label>Размер рамки<br><select id="size"><option>320×568<option>360×800<option>375×812<option selected>390×844<option>412×915<option>430×932</select></label>
+<p>На узком экране рамка ограничена доступной шириной.</p><button id="restart">Начать пример заново</button>
+</aside></main>
+<script src="../cases.js"></script><script>
+const $=id=>document.getElementById(id)
+function size(){let [w,h]=$('size').value.split('×');$('device').style.cssText='width:'+w+'px;height:'+h+'px'}
+function show(){let i=Number(location.hash.slice(1));if(!catalog[i])i=0
+let [id,title,screen,steps]=catalog[i],url='../?screen='+screen+'&review='+i
+$('title').textContent=title;$('id').textContent=id;$('app').src=url;$('direct').href=url;$('access').hidden=!steps.includes('!');$('direct').hidden=!$('access').hidden;$('state').textContent='';$('trigger').disabled=true
+document.querySelectorAll('#items button').forEach(b=>b.setAttribute('aria-current',Number(b.value)===i))}
+$('app').onload=()=>$('trigger').disabled=false
+$('trigger').onclick=()=>{$('app').contentWindow.postMessage('endScope','*');$('state').textContent='Событие отправлено';$('trigger').disabled=true}
+onmessage=e=>{if(e.source===$('app').contentWindow&&e.data==='ignored')$('state').textContent='Запоздалый ответ отклонён'}
+function list(){let q=$('q').value.toLowerCase();$('items').replaceChildren()
+catalog.forEach(([id,title],i)=>{let b=document.createElement('button');b.value=i;b.textContent=id+' · '+title;if(!b.textContent.toLowerCase().includes(q))return;b.onclick=()=>location.hash=i;b.setAttribute('aria-current',Number(location.hash.slice(1))===i);$('items').append(b)})}
+$('size').onchange=size;$('restart').onclick=show;$('q').oninput=list;onhashchange=show;size();list();show()
+</script></html>
