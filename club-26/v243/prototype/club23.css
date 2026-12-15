@@ -1,0 +1,54 @@
+.phone .head23{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+.phone .head23 h1{margin:0;font:400 42px/1.05 var(--head)}
+.phone .head23 button{background:white;border:1px solid #eee9e6;box-shadow:0 5px 16px #2c16120d;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;color:var(--ink)}
+.phone .member .balance{margin:24px 0 22px}
+.phone .member .passname{right:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu23{margin-top:17px}
+.phone .item23,.phone .res23,.phone .week23,.phone .pass23,.phone .guard23{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:17px 0;border-bottom:1px solid #eeeae7}
+.phone .item23 svg,.guard23 svg{color:#681e28;flex:none}
+.phone .item23 small{margin-left:auto;font-size:13px;color:#6b5d58;text-align:right}
+.phone .item23 span{font-size:16px;font-weight:450}
+.phone .label23{color:#786862;margin:31px 0 5px}
+.phone .name23{font:400 30px var(--head)}
+.phone .menu23 details{border:none;margin:0;border-bottom:1px solid #eeeae7}
+.phone .menu23 summary{font-size:14px;padding:17px 0;color:#631728}
+.phone .menu23 .row22{font:500 15px var(--body);min-height:56px;color:var(--accent)}
+.phone .menu23 [data-route=logout]{margin-top:18px;border:0}
+.phone .menu23 [data-route=delete]{color:#776563;font-size:14px;border:0}
+.phone main.flow:not([data-view=progress])>.link:first-child{margin:0;color:var(--accent);border:0;background:none;font-size:15px}
+.phone main.flow:has(>.link:first-child){padding-top:51px}
+.phone main.flow:has(>.link:first-child) h1{margin:6px 0 22px}
+.phone .res23{font-size:14px;color:#655951;line-height:1.55}
+.res23 strong,.pass23 strong{font:400 25px/1.15 var(--head);display:block;color:var(--ink);margin-bottom:5px}
+.res23 img{width:77px;height:83px;object-fit:cover;border-radius:17px}
+.phone .res23+.btn{margin-top:24px}
+.phone .pass23{flex-direction:column;align-items:start;gap:4px;padding:19px;border:1px solid #e8e4de;border-radius:20px;position:relative;margin:15px 0;font-size:14px}
+.phone .pass23[aria-pressed=true]{background:#f4f8f2;border-color:#446137;padding-right:48px}
+.pass23 svg{position:absolute;right:17px;top:20px;color:#204623}
+.phone .rr .numbers{margin:21px 0 18px}
+.phone .guard23{background:#f5f7f2;color:#1b3d27;border-radius:18px;padding:15px 14px;gap:11px;margin:0 0 19px;border:none}
+.guard23 svg{width:30px;height:32px;color:#244a2b}
+.guard23 b{font:500 16px var(--body)}
+.phone .guard23 small{display:block;text-transform:none;font:400 12px var(--body);letter-spacing:0;margin-top:3px}
+.guard23 em{margin-left:auto;font:500 13px var(--body);text-align:right}
+.phone .guard23.active{background:linear-gradient(120deg,#375436,#092819);color:white}
+.guard23.active svg,.guard23.active em{color:#f3d09b}
+.phone .relief23{border-radius:24px;min-height:132px;background:radial-gradient(ellipse at left top,#547144,transparent 70%),linear-gradient(125deg,#203f24,#08261a);display:flex;align-items:center;padding:20px;gap:19px;color:white;overflow:hidden;position:relative}
+.relief23:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse 180px 110px at 88% 145%,transparent 0 6px,#ffda921f 7px, transparent 8px);mask-image:linear-gradient(transparent 25%,black)}
+.relief23 svg{height:63px;width:59px;stroke-width:1.15;color:#efce95;flex:none}
+.relief23 .eyebrow{color:#edd29e}
+.relief23 strong{display:block;margin-top:9px;font:400 clamp(25px,7vw,32px)/1.1 var(--head)}
+.plan23 p{line-height:1.48;margin:19px 0}
+.phone .week23{border:1px solid #e6e1de;border-radius:16px;margin:9px 0;padding:13px 17px;font-weight:500;justify-content:space-between}
+.week23 small{font-size:14px;color:#665d56;display:block;margin-top:3px;font-weight:400}
+.week23 i{width:19px;height:19px;border-radius:50%;border:1px solid #bfb7af;flex:none}
+.phone .week23[aria-pressed=true]{border-color:#5c1723}
+.week23[aria-pressed=true] i{border:5px solid #601827}
+.info23{font-size:15px;margin-top:19px;line-height:1.45}
+.fine23{margin:14px 0 15px;font-size:14px;line-height:1.45;color:#695c59}
+.phone .plan23 .link{display:block;margin:auto;text-align:center;color:#681e28}
+.phone .plan23 .btn{min-height:54px}
+.phone .item23:active,.phone .res23:active{background:#f5f6f3}
+.phone .flow form:has(input[type=checkbox]) label{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-direction:row-reverse;padding:16px 0;margin:0;border-bottom:1px solid #eee}
+.phone .flow form:has(input[type=checkbox]) input[type=checkbox]{accent-color:#5b1324;width:21px;height:21px;flex:none}
+.phone .flow>.link:first-child,.phone .plan23 .link{text-decoration:none}.phone .plan23 .link{min-height:44px}.phone .menu23 details p{margin:0 0 16px}.phone .flow[data-view=history] .res23 svg{color:#681e28}

@@ -1,0 +1,38 @@
+.phone .manageShop{display:block;margin:10px auto;min-height:44px;background:none;border:0;color:#691931;font:500 15px Onest;cursor:pointer}
+.phone dialog.shop24{position:fixed;inset:0;margin:auto;padding:0;width:min(100%,440px);height:100dvh;max-height:100dvh;max-width:100%;border:0;background:white;color:#211719;font:400 15px/1.45 Onest,sans-serif;overflow:hidden;text-align:left;--serif:'VERDANCE Display',serif}
+.phone .shop24[open]{display:flex;flex-direction:column}
+.shop24::backdrop{background:#25131443;backdrop-filter:blur(16px)}
+.shop24 *{box-sizing:border-box}
+.phone .shop24 button{cursor:pointer;background:none;color:inherit;font:inherit;border:0;padding:0;min-height:44px}
+.phone .shop24 header,.shop24 .summary,.shop24 .choice,.inputShop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phone .shop24 header{padding:calc(10px + env(safe-area-inset-top)) 16px 8px;font-size:14px;font-weight:500;flex:none}
+.phone .shop24 header button{border-radius:50%;width:44px;font:300 26px Onest;box-shadow:0 5px 25px #3211210e;background:#fbfaf9}
+.phone .shop24 main{overflow-y:auto;overscroll-behavior:contain;padding:7px 20px 20px;flex:1}
+.phone .shop24 h2{font:400 clamp(31px,8.7vw,39px)/1.06 var(--serif);margin:8px 0 20px}
+.phone .shop24 h3{margin:18px 0 10px;font:400 25px var(--serif)}
+.phone .shop24 p,.phone .shop24 small{color:#706366;font:400 14px/1.45 Onest;margin:12px 0}
+.phone .shop24 small{display:block;font-size:12px;margin:3px 0 0}
+.photoShop,.ticket{border-radius:24px;padding:20px;display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;background:linear-gradient(12deg,#210b14bf,transparent 95%),url('../../../photos/mat.jpg') center 53%/cover;color:white;min-height:clamp(128px,19vh,190px);margin-bottom:18px}
+.photoShop span{font-size:11px;text-transform:uppercase;letter-spacing:1.6px}
+.photoShop strong,.ticket strong{font:400 31px/1.12 var(--serif);margin-top:5px}
+.ticket{background:radial-gradient(ellipse at 98% 20%,#44705c,transparent 60%),linear-gradient(135deg,#102f25,#24543d);min-height:186px;position:relative;overflow:hidden}
+.ticket:after{content:'';position:absolute;inset:-40% -50% -80% 42%;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 6px,#e6d9a837 7px, transparent 8px);transform:rotate(38deg);pointer-events:none}
+.ticket img{width:125px;margin-bottom:auto}
+.ticket span{font-size:14px;margin-top:8px}
+.phone .shop24 .choice{width:100%;padding:13px 15px;min-height:55px;margin:8px 0;border-radius:19px;border:1px solid #eae5e2;font-weight:500;text-align:left;gap:8px}
+.phone .shop24 .choice b{margin-left:auto;white-space:nowrap;font-weight:500}
+.phone .shop24 .selected{background:#eff5f0;border-color:#29523d;color:#183d2d}
+.choice i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1px #cec7c5;flex:none}
+.selected i{box-shadow:inset 0 0 0 1px #26543c,inset 0 0 0 4px white;background:#26543c}
+.phone .shop24 footer{flex:none;padding:12px 20px calc(11px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -6px 25px #42201a0a}
+.phone .shop24 .pay{display:block;width:100%;border-radius:44px;background:linear-gradient(#74243a,#4c1021);color:white;min-height:54px;font-weight:500;margin:5px 0 8px}
+.phone .shop24 .textbtn{display:block;width:100%;color:#61172a;font-weight:500}
+.summary{padding:16px 0;border-bottom:1px solid #eee9e6}
+.summary b{font-weight:500;text-align:right}
+.inputShop{padding:6px 12px;border-radius:16px;background:#f7f5f3;margin:17px 0 9px}
+.inputShop input{width:100%;min-width:0;background:none;border:0;font:400 16px Onest;padding:10px 0}
+.shop24 [role=status]{color:#802134}
+@media(max-width:355px){.phone .shop24 main{padding-inline:13px}.phone .shop24 .choice{padding:11px;font-size:14px}}
+.trainer243{height:170px;border-radius:22px;background-size:cover;background-position:center;margin:15px 0}
+.phone .flow .nr{min-height:50px;cursor:pointer}
+.phone .flow .nr:active{background:#f0f5f1}

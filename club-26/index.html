@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>VÉRDANCE · Design System 2.6 · Б</title>
+<style>
+@font-face{font-family:VD;src:url('../v5.1/fonts/VERDANCE-Display-Regular.woff2')}
+@font-face{font-family:Onest;src:url('../fonts/Onest-VF.woff2')}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 58px;max-width:1260px;background:#faf9f6;color:#24191c;font:400 15px/1.5 Onest,sans-serif}
+header,footer,.line,summary,.links a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:32px 0;border-bottom:1px solid #e4dfd9}header img{width:176px}small,header{font-size:11px;text-transform:uppercase;letter-spacing:1.55px}
+h1,h2{font:400 clamp(43px,6vw,78px)/1.06 VD;margin:48px 0 24px}h2{font-size:36px}
+a{color:inherit;text-decoration:none}
+.cards{display:grid;grid-template-columns:1.22fr 1fr;gap:20px}
+.hero{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;color:white;min-height:320px;padding:27px;border-radius:28px;overflow:hidden}
+.app{background:linear-gradient(20deg,#210b14ce,transparent 90%),url(../photos/barre.jpg) center 25%/cover}
+.widget{background:radial-gradient(ellipse at 63% 20%,#567965,#0f3429 90%)}
+.widget img{width:47%;position:absolute;right:5%;top:12%;border-radius:11%;transform:rotate(12deg);z-index:-2;box-shadow:-12px 10px 24px #0003}
+.widget:after{content:'';position:absolute;inset:0;background:linear-gradient(20deg,#102f25 8%,transparent 80%);z-index:-1}
+.hero b{font:400 clamp(32px,3.8vw,52px)/1.06 VD;display:block;margin-bottom:16px}
+.hero i{display:inline-block;font:500 14px Onest;background:#fffcf6;color:#392326;border-radius:28px;padding:13px 22px}
+.line{padding:19px 25px;margin-top:18px;border:1px solid #e5dfd9;border-radius:20px;background:#fff}
+.line b{font-size:18px;font-weight:500;display:block}.line em{font:400 34px VD;color:#722137;white-space:nowrap}p{color:#706660;margin:5px 0}
+details{border-top:1px solid #ded9d3}summary{cursor:pointer;list-style:none;padding:17px 0;font-size:19px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px;color:#712438}details[open] summary:after{content:'−'}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;padding:0 0 18px}.links a{background:white;border-radius:14px;padding:15px 18px}.links a:after{content:"";width:9px;height:9px;border-top:1.5px solid #77283c;border-right:1.5px solid #77283c;flex:none}
+.links a:hover,.line:hover{background:#f1ede6}
+footer{padding-top:22px;border-top:1px solid #ded9d3;color:#7a726e;font-size:12px}
+@media(max-width:670px){header{font-size:10px;padding:22px 0}header img{width:125px}.cards,.links{grid-template-columns:1fr;gap:12px}h1,h2{margin:30px 0 18px}.hero{min-height:226px;padding:20px}.widget img{top:5%;width:41%}.line{padding:14px;margin-top:12px}.line b{font-size:15px}.line p,footer{font-size:12px}.line em{font-size:28px}.links a{padding:12px 14px}footer{display:block}footer span{display:block;margin:6px 0}}
+</style></head>
+<body><header><img src="../v5.1/original/brand/verdance-wordmark-deep.svg" alt="Vérdance"><span>Design system · 2.6 · Б</span></header>
+<h1>Клуб VÉRDANCE</h1>
+<p style="margin-bottom:20px">Прототип · 7 декабря 2026 года. Только вымышленные данные. Записи дневника сохраняются в текущей вкладке.</p>
+<div class="links"><a href="rhythm/?screen=home">Главная · Б</a><a href="rhythm/?screen=schedule&tab=diary">Личный дневник</a><a href="rhythm/?screen=schedule">Расписание</a><a href="rhythm/?screen=schedule&tab=events">Встречи клуба</a><a href="rhythm/?entry=progress">Обзор прогресса</a><a href="rhythm/?entry=progress&scene=zgoal">Моя цель</a><a href="rhythm/?entry=progress&tab=1">Забота</a><a href="rhythm/?entry=progress&scene=zsleep">Дневник сна</a><a href="rhythm/?entry=progress&scene=zplan">Мой план</a><a href="rhythm/?entry=progress&scene=zcycle">Предпочтения по циклу</a><a href="rhythm/?entry=progress&scene=zhealth">Особенности тела</a><a href="rhythm/?entry=progress&scene=zpre">Что увидит тренер</a><a href="rhythm/?entry=progress&scene=zevents">Встречи клуба</a><a href="rhythm/?entry=progress&scene=zsuggest">Подбор занятий</a></div><div class="cards">
+<a class="hero app" href="rhythm/?screen=home"><small>Прототип · 2.6 · Б</small><div><b>Приложение</b><i>На главную</i></div></a>
+<a class="hero widget" href="widgets/?page=4"><small>Android · 1.1</small><img alt="" src="preview.jpg"><div><b>Виджеты</b><i>Все 10 виджетов</i></div></a>
+</div>
+<h2>Сценарии</h2>
+<div id="groups"></div>
+<footer><span>Демо · 7 декабря 2026 года · Код входа 246810</span><span>Используйте вымышленные данные. Платежи имитируются.</span></footer>
+<script>
+const groups=[
+['Вход и первые шаги',['Войти или зарегистрироваться','entry=welcome'],['Восстановить доступ','entry=recover'],['Первый день в клубе','client=new&screen=home'],['Личный календарь','screen=home&privacy=personal']],
+['Абонементы и оплата',['Купить абонемент','entry=purchases&client=new&shop=shop'],['Проверить отказ банка','client=new&entry=purchases&shop=shop&fail=1'],['Купить из расписания','screen=schedule&client=new&session=2026-12-07T1900-studio'],['Заморозить или продлить','screen=profile&shop=manage'],['Подарочный сертификат','entry=purchases&client=new&shop=gift'],['История покупок','entry=history']],
+['Расписание и тренеры',['Перенос или отмена','entry=bookings'],['Пустой день','screen=schedule&date=2026-12-10'],['Лист ожидания','screen=schedule&state=full'],['Фильтры','screen=schedule&state=filters'],['Команда студии','entry=team'],['Сообщения','entry=progress&view=inbox']],
+['Прогресс и самочувствие',['Прогресс','entry=progress'],['Дневник воды','screen=home&view=water'],['Самочувствие','entry=progress&view=mood'],['Ограничения','entry=progress&view=limits'],['Достижения','entry=progress&view=collection'],['Пауза серии','entry=pause']],
+['Профиль и приватность',['Клубная карта','screen=profile'],['Уведомления','entry=notifications'],['Две группы уведомлений','entry=noticeSettings'],['Разрешения и тренеры','entry=permissions'],['Устройства','entry=devices'],['Контакты','entry=contacts']],
+['Виджеты и оформление',['Мой день','page=1'],['Календарь','page=2'],['Обзор','page=3'],['White','theme=white'],['Emerald','theme=emerald'],['Liquid Glass','theme=glass&wall=1'],['Editorial','theme=editorial']]]
+document.getElementById('groups').innerHTML=groups.map(([name,...links],i)=>'<details '+(!i?'open':'')+'><summary>'+name+'</summary><div class="links">'+links.map(([title,url])=>'<a href="'+(i===5?'widgets/':'rhythm/')+'?'+url+'">'+title+'</a>').join('')+'</div></details>').join('')
+</script></body></html>
