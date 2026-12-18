@@ -1,0 +1,181 @@
+.phone .careLine{display:block;color:#661828;margin:7px auto 0;border:none;background:none;min-height:39px;font:500 14px Onest,sans-serif}
+#careInline{margin:0 0 15px;border-top:1px solid #ede7e5;padding-top:9px}
+.bar24,.pairs,.faces,.pair24,.care24 header,.care24 .li24,.weeks24>div,.compose24,.conversation,.tname,.permission{display:flex;align-items:center;justify-content:space-between}
+.phone .bar24 .question{font:400 25px var(--head);letter-spacing:-.3px}
+.phone .bar24 .talkico{height:40px;width:40px;display:grid;place-items:center;background:linear-gradient(140deg,#fff,#edf3ee);border-radius:50%;box-shadow:0 4px 16px #2e181514;color:#244c38}
+.phone .pairs button{font:500 13px Onest,sans-serif;display:flex;align-items:center;color:#61152a;min-height:38px;gap:3px}
+.pairs svg{width:15px}
+.phone .faces{gap:1px;margin:9px 0}
+.phone .faces button{flex:1;display:grid;justify-items:center;gap:5px;font:400 12px Onest,sans-serif;color:#325540;padding:6px 0;background:none;border:0;border-radius:20px}
+.phone .faces small{font-size:clamp(10px,2.85vw,12px);color:#453934}
+.phone .faces .picked{background:#e5eee4}
+.phone .faces button:nth-child(4),.phone .faces button:nth-child(5){color:#815048}
+.phone .visit22{cursor:pointer}
+.phone dialog.care24{--wine:#60192a;--green:#204532;--fine:#eae6e1;--shadow:0 4px 23px #39262412,inset 0 1px 2px #fff;--head:"VERDANCE Display",serif;box-sizing:border-box;position:fixed;inset:0;max-height:100dvh;height:100dvh;width:min(430px,100%);max-width:100%;margin:auto;padding:0;border:0;background:#fff;color:#241a1b;overflow:hidden;font:400 15px/1.45 Onest,sans-serif;text-align:left;overscroll-behavior:none}
+.phone .care24[open]{display:flex;flex-direction:column}
+.care24::backdrop{background:#18080d66;backdrop-filter:blur(4px)}
+.phone .care24 button{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:none;text-align:inherit}
+.care24 button:active{transform:scale(.978)}
+.care24 button:focus-visible{outline:2px solid #a16743}
+.care24 header,.care24 footer{flex:none;padding:12px 19px;position:relative;z-index:2;background:#ffffffb8;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.care24 header{padding-top:max(18px,env(safe-area-inset-top));font-size:14px}
+.care24 header b{font-weight:500}
+.care24 main{overflow:auto;flex:1;padding:13px 20px 34px;scrollbar-width:none;overscroll-behavior:contain}
+.care24 footer{box-shadow:0 -4px 20px #21101207;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.phone .care24 .circ{display:grid;place-items:center;min-width:42px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#fff,#f8f6f2bb);box-shadow:var(--shadow)}
+.phone .care24 h2,.phone .care24 h3{font:400 clamp(32px,9vw,40px)/1.08 var(--head);letter-spacing:-.4px;margin:9px 0 21px;text-align:left;overflow-wrap:anywhere}
+.phone .care24 h3{font-size:26px;margin:24px 0 12px}
+.phone .care24 p,.care24 details,.care24 label{font:400 14px/1.55 Onest,sans-serif;color:#645653;margin:13px 0 18px;display:block}
+.care24 summary{color:var(--wine);cursor:pointer}
+.care24 .tag24{font-size:11px;letter-spacing:1.75px;font-weight:600;text-transform:uppercase;color:#75665d;margin-bottom:12px}
+.phone .care24 .prime{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;border-radius:32px;min-height:53px;padding:12px 15px;color:white;font:500 15px Onest,sans-serif;background:linear-gradient(#711f35,#410f20);box-shadow:0 8px 18px #56122d1a,inset 0 1px 3px #ffffff38}
+.phone .care24 .plain,.phone .care24 .add24{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--wine);font-size:14px;padding:10px 0;min-height:43px;margin:5px auto 0}
+.phone .care24 .add24{background:#f1f5ef;color:var(--green);width:100%;border-radius:19px;min-height:52px;margin-top:12px}
+.phone .care24 .li24{width:100%;border-bottom:1px solid var(--fine);padding:14px 0;gap:12px;text-align:left;min-height:56px}
+.li24 .thumb{width:59px;height:60px;border-radius:17px;object-fit:cover}
+.li24>span,.conversation>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.li24 .thumb+span{font:400 23px var(--head)}
+.li24 small,.permission small,.tname small,.conversation small,.shelf small{display:block;font:400 12px/1.5 Onest,sans-serif;color:#75665e;margin-top:3px}
+.li24 svg{width:17px;color:#846a66}
+.phone .care24 .opts,.switch24,.lineprog{display:flex;gap:8px;flex-wrap:wrap}
+.phone .care24 .opt{padding:10px 15px;background:#f6f4f1;border-radius:24px;font-size:14px;min-height:44px}
+.phone .care24 .opt.sel,.phone .care24 .filled{background:var(--green);color:white}
+.switch24{margin:0 0 23px;background:#f6f4f1;border-radius:30px;padding:4px;gap:2px}
+.phone .care24 .switch24 .opt{flex:1;text-align:center;min-height:38px;padding:7px}
+.lineprog i{flex:1;height:9px;border-radius:15px;background:#ede9e5}
+.weeks24>div,.pair24{padding:16px 0;border-bottom:1px solid var(--fine)}
+.weeks24 b{min-width:40%;font-weight:500}
+.weeks24 svg{color:#31583c}
+.chart24{display:flex;height:199px;gap:8px;margin:17px 0 27px;background:repeating-linear-gradient(0deg,#eeeae3 0px,transparent 1px,transparent 48px)}
+.phone .chart24 button{display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1;gap:5px;color:#285039;font-size:13px}
+.chart24 i{width:60%;border-radius:11px 11px 3px 3px;background:linear-gradient(115deg,#678465,#214232);animation:grow .6s both;transform-origin:bottom}
+.chart24 button:last-child i{background:linear-gradient(#a15768,#60182c)}
+.chart24 small{color:#6e635d}
+.cal24{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px;text-align:center;color:#635550}
+.phone .cal24 .d24{border-radius:50%;aspect-ratio:1;text-align:center;font:400 18px var(--head);color:#211a17}
+.phone .cal24 .marked{background:#e7efe4;color:var(--green)}
+.phone .cal24 .selday{background:#23442d;color:white}
+.phone .care24 button:disabled{opacity:.42}
+.land{height:clamp(150px,27dvh,265px);border-radius:26px;background-size:cover;background-position:center 48%;margin-bottom:20px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 7px;text-align:center}
+.phone .shelf button{font-size:13px;text-align:center}
+.medal{--em:#204935;color:#f5d399;border-radius:50%;position:relative;width:85%;aspect-ratio:1;margin:0 auto 10px;background:radial-gradient(circle at 30% 10%,#ffffff30,transparent 54%),var(--em);box-shadow:inset 0 2px 6px #fff6,inset 0 -3px 5px #0004,0 6px 18px #33201520;display:grid;place-items:center}
+.medal.m1{--em:#621c33}.medal.m2{--em:#553826}
+.medal.muted{--em:#eee9e1;color:#948268;box-shadow:inset 0 0 0 1px #dfd6c6}
+.medal svg{position:absolute;width:100%;height:100%}
+.medal img,.medal b{z-index:1;width:25%;font:400 20px var(--head)}
+.medal b{width:auto}
+.phone dialog.celebrate{background:radial-gradient(ellipse at 50% 40%,#fff,#f1ede4)}
+.phone dialog.celebrate.won{background:radial-gradient(ellipse at 50% 39%,#426349,#123125 72%);color:#fff7e2}
+.phone .celebrate :is(header,footer){background:transparent;box-shadow:none}
+.phone .celebrate.won :is(p,.plain,.tag24){color:#f7e2bc}
+.phone .celebrate.won .circ{color:#fff;background:#ffffff12;box-shadow:inset 0 1px #fff5}
+.phone .celebrate.won .prime{background:linear-gradient(120deg,#ffedc8,#e5c28a);color:#362513}
+.showcase{text-align:center;padding:clamp(8px,6dvh,66px) 0}
+.phone .showcase h2{text-align:center;font-size:42px}
+.medal.big{width:min(65%,29dvh);margin:29px auto;animation:rotate24 .8s cubic-bezier(.15,.83,.3,1.08)}
+.medal.big b{font-size:42px}
+.won .medal.big{box-shadow:0 0 72px #ffdc844a,0 18px 27px #0005,inset 0 2px 6px #fff8}
+.track{width:80%;background:#cbb6984d;height:6px;border-radius:10px;margin:24px auto 0;overflow:hidden}
+.track i{display:block;background:#b39261;height:100%}
+.won .track i{background:#f1d89e}
+.phone dialog.sheet24{margin:auto auto 0;height:fit-content;border-radius:32px 32px 0 0}
+.care24 .faces{margin:18px 0 28px}
+.care24 .bodymap{height:clamp(322px,48dvh,410px);width:min(100%,358px);margin:auto;position:relative;background:radial-gradient(ellipse,#f3efe7,transparent 71%)}
+.bodymap svg{width:100%;height:100%;overflow:visible}
+.phone .bodymap .hot{position:absolute;display:flex;align-items:center;transform:translateY(-50%);height:39px;font-size:12px;white-space:nowrap;color:#433b36}
+.phone .bodymap .west{left:0;right:calc(100% - var(--x) - 6px)}
+.phone .bodymap .east{right:0;left:calc(var(--x) - 6px);flex-direction:row-reverse}
+.hot:before{content:'';height:1px;background:#99856885;flex:1;order:1}
+.hot b{font-weight:400;background:#fff9;padding:4px}
+.hot i{width:12px;height:12px;border:2px solid white;border-radius:50%;background:#8c7557;order:2;box-shadow:0 0 0 4px #b69e6e33}
+.hot.chosen i{background:#711732;box-shadow:0 0 0 8px #76132421}
+.hot.chosen b{color:#711732;font-weight:600}
+.care24 textarea{font:400 16px/1.4 Onest,sans-serif;width:100%;background:#faf9f7;border:1px solid #e8e2dc;border-radius:17px;padding:14px;margin-top:8px;resize:none;min-height:88px}
+.care24 .permission,.summary24{display:flex;text-align:left;gap:13px;justify-content:start;padding:17px;border-radius:19px;background:#f1f5ef;color:#214534;overflow-wrap:anywhere}
+.permission input{width:21px;height:21px;accent-color:#305739;flex:none}
+.toast24{position:absolute;bottom:calc(100px + env(safe-area-inset-bottom));left:8%;width:84%;padding:14px;background:#234632;color:white;box-shadow:0 10px 20px #20130f25;border-radius:22px;text-align:center;z-index:10}
+.phone .care24 .conversation{width:100%;text-align:left;gap:12px;padding:17px 0;border-bottom:1px solid var(--fine)}
+.ava{display:grid;place-items:center;min-width:52px;width:52px;height:52px;border-radius:50%;font:400 27px var(--head);color:#ffeac4;background:linear-gradient(130deg,#51785a,#13351e)}
+.ava1{background:linear-gradient(140deg,#9d6870,#531427)}.ava2{background:linear-gradient(140deg,#977555,#452f23)}.ava3{background:linear-gradient(140deg,#647b77,#183633)}.ava4{background:linear-gradient(140deg,#826283,#362539)}
+.ava img{width:64%}
+.conversation b{font-size:17px;font-weight:550}
+.conversation em{display:block;color:#554c48;font:400 14px/1.5 Onest,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.conversation aside{align-self:start;font-size:12px;color:#756561}
+.conversation aside i{display:block;margin:10px 0 0 auto;width:9px;height:9px;border-radius:50%;background:#65213b}
+.phone dialog.thread24{background:#eee9e4}
+.thread24:before{content:'';position:absolute;inset:-30px;background:url(../../photos/hall.jpg) center/cover;filter:blur(19px);opacity:.2}
+.thread24 main{position:relative;padding-inline:14px}
+.phone .thread24 .tname{gap:10px;text-align:left;font-weight:550}
+.thread24 .ava{width:43px;min-width:43px;height:43px}
+.thread24 .tag24{text-align:center;font-size:10px;color:#483930}
+.phone .thread24 .li24{background:#ffffffa8;padding:10px;border-radius:20px;margin:10px 0;box-shadow:var(--shadow)}
+.bubble24{clear:both;width:fit-content;max-width:85%;margin:12px 0;border-radius:22px 22px 22px 5px;padding:12px 14px 9px;background:#ffffffec;box-shadow:var(--shadow);overflow-wrap:anywhere;white-space:pre-wrap;display:flow-root}
+.phone .out24{background:linear-gradient(145deg,#77243d,#4a1022);border-radius:22px 22px 5px 22px;color:white;margin-left:auto}
+.bubble24 time,.phone .bubble24 .reply24{font-size:11px;opacity:.76;float:right;clear:both;line-height:20px;margin-top:4px}
+.phone .bubble24 .reply24{float:left;clear:none;margin-right:20px}
+.bubble24 blockquote{margin:0 0 7px;padding:0 9px;border-left:2px solid;font-size:13px;opacity:.83}
+.bubble24 img{max-width:100%;border-radius:14px}
+.chips24{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding-bottom:10px}
+.phone .chips24 button,.phone .replytag{font-size:13px;color:var(--wine);min-width:max-content;border-radius:19px;background:white;padding:9px 13px}
+.compose24{background:white;border-radius:27px;padding:5px;gap:4px;box-shadow:var(--shadow)}
+.phone .compose24 textarea{background:none;border:none;min-height:40px;padding:9px 3px;margin:0}
+.phone .compose24 button:last-child{background:var(--wine);color:white}
+.phone .thread24 footer{padding:10px 12px max(16px,env(safe-area-inset-bottom))}
+@keyframes rotate24{from{transform:perspective(500px) rotateY(-100deg) scale(.5);opacity:.2}to{transform:perspective(500px) rotateY(0)}}
+@keyframes grow{from{transform:scaleY(.04)}}
+@keyframes up24{from{transform:translateY(25px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.care24[open] main{animation:up24 .24s ease-out}}
+@media(prefers-reduced-motion:reduce){.phone .care24 *{animation:none!important}}
+.phone .care24 .opt{width:auto;display:inline-flex;justify-content:center;text-align:center}
+.phone .care24 .bodymap{width:min(100%,328px);height:auto;aspect-ratio:300/368}
+.phone .care24 .bodymap svg{display:block}
+.phone .care24 .hot{font-size:clamp(10px,2.9vw,12px)}
+.phone #careInline .faces small{letter-spacing:0;text-transform:none;font-weight:400;font-size:clamp(10px,2.85vw,12px)}
+.phone dialog.care24{max-height:min(100dvh,var(--vheight,100dvh))}
+.phone .care24 .hot{width:auto}
+.phone .care24 .thumb{width:59px}
+@media(max-width:350px){.phone .care24 main{padding-inline:15px}.phone .shelf button{font-size:12px}.phone .care24 .bodymap{width:100%}.phone .bodymap .hot{font-size:10px}}
+.phone .aqua24{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 86% 0%,#7ba78d,transparent 58%),linear-gradient(123deg,#133f34,#317969);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;min-height:110px;margin:18px 0 6px;box-shadow:inset 0 1px 3px #ffffff57}
+.phone .aqua24>svg{position:absolute;bottom:calc(var(--level) - 100% - 13px);width:110%;height:100%;left:-5%;z-index:-1;animation:ripple24 5s ease-in-out infinite alternate}
+@keyframes ripple24{to{transform:translate(4%,4px) scaleX(1.08)}}
+@media(prefers-reduced-motion:reduce){.phone .aqua24>svg{animation:none}}
+.phone .aqua24 .waterOpen{color:white;flex:1;background:none;text-align:left;padding:14px 0;font:500 14px Onest,sans-serif;display:grid;gap:6px}
+.phone .waterOpen strong{font:400 40px/1 var(--head);white-space:nowrap}
+.phone .waterOpen strong small{font:400 17px Onest,sans-serif;color:#fff}
+.phone .aqua24 .pour24{background:#ffffffed;box-shadow:inset 0 1px 3px white,0 6px 18px #09372730;color:#183f33;font:500 14px Onest,sans-serif;border-radius:40px;padding:13px 15px;white-space:nowrap}
+.phone .pour24:active{transform:scale(.94)}
+.phone .deep24{min-height:155px;margin-top:8px}
+.phone .goal24,.phone .ask24{display:flex;width:100%;align-items:center;justify-content:space-between;gap:9px;font:500 14px Onest,sans-serif;min-height:58px}
+.phone .goal24{border-bottom:1px solid #edece9}
+.goal24 i{display:flex;flex:1;gap:4px;margin:0 6px}
+.goal24 b{height:6px;background:#eeeae6;flex:1;border-radius:8px}
+.goal24 b.done{background:#672337}
+.phone .ask24{font:400 27px var(--head);margin-top:5px}
+.phone .advice24,.phone .drink24 button{color:#722437;min-height:44px}
+.phone #day24 .faces{margin:0}
+.phone .sizes24,.own24,.drink24,.waterbars{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.phone .sizes24 .opt{padding:10px 0;flex:1;font-size:13px}
+.own24{margin:12px 0 28px}
+.own24 input{min-width:0;flex:1;border-radius:23px;border:1px solid #ddd7d2;padding:11px;font:400 16px Onest,sans-serif}
+.waterbars{align-items:flex-end;margin:20px 0 15px;font-size:12px}
+.waterbars div{display:grid;justify-items:center;gap:6px;flex:1}
+.waterbars i{width:18px;background:#c4d9ce;border-radius:12px}
+.waterbars div:last-child i{background:#205747}
+.drink24{border-bottom:1px solid #eee}
+@media(max-width:365px){.phone .aqua24{padding:0 12px}.phone .waterOpen strong{font-size:30px}.phone .aqua24 .pour24{padding:13px 10px}.phone .sizes24 .opt{font-size:11px}}
+.phone #day24{margin:0 20px}
+.phone #day24 button,.phone #careInline .aqua24 button{border:0;cursor:pointer}
+.phone #day24 :is(.ask24,.goal24,.advice24){padding:0;background:none;color:#211516}
+.phone #day24 .advice24{color:#71243b}
+.phone #day24 .goal24{border-bottom:1px solid #edece9}
+.phone .leaf:has(#day24) .next{margin-top:12px;padding-top:12px}
+.phone #day24 .aqua24{min-height:91px;margin-top:14px}
+.phone #day24 .waterOpen{padding:9px 0}
+@media(min-height:755px){
+.phone .glassTop~.screen:has(#day24)>.cover{height:clamp(335px,calc(100dvh - 416px),470px)!important}
+}
+.phone #day24 .coachToday{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;padding:17px 0;margin-top:12px;border-top:1px solid #edece9;color:#251a18;font:500 15px Onest,sans-serif}
+.coachToday small{display:block;color:#736762;font-size:13px;font-weight:400;margin-top:4px}
+.coachToday svg{margin-left:auto;color:#6b2235}
+.phone #day24 .coachToday .ava{display:grid;place-items:center;width:44px;height:44px;background:#eef3ec;color:#204e3a;border-radius:50%;font:400 25px var(--head)}

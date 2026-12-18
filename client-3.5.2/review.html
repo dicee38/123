@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="icon" href="brand/verdance-mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VÉRDANCE · Мой спутник</title>
+<link rel="stylesheet" href="companion/look.css"><script src="companion/catalog.js"></script><script src="companion/core.js"></script>
+<style>
+@font-face{font-family:vd;src:url(../v5.1/fonts/VERDANCE-Display-Regular.woff2)}@font-face{font-family:on;src:url(fonts/Onest-VF.woff2)}
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 22px 65px;max-width:980px;font:14px/1.5 on;color:#281b1a}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}header img{width:154px;filter:brightness(.2)}header,small{font-size:11px;letter-spacing:1.55px}main{display:grid;grid-template-columns:1.05fr 1fr;gap:40px}section{border-radius:34px;background:radial-gradient(ellipse at 50% 40%,#fffdf7,#f5f0e9);display:grid;justify-items:center;place-content:center;text-align:center;padding:30px 20px;align-self:start}h1,h2{font:46px vd;margin:8px 0}h2{font-size:32px}#hero{--size35:min(265px,64vw)}p{margin:0 0 16px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0 25px}button{font:13px on;color:inherit;cursor:pointer;background:#faf8f6;padding:10px 0;border-radius:20px;display:grid;justify-items:center;gap:6px;border:1px solid transparent;--size35:77px}button[aria-pressed=true]{border-color:#801632;background:#fff9f9;color:#801632}a{text-decoration:none;color:inherit;font-weight:550;padding:15px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ede7e5}a:after{content:'›';color:#771631;font-size:19px}section a{padding:14px 28px;background:#78152f;color:white;border:0;border-radius:30px}section a:after{display:none}footer{margin-top:24px;color:#786b68;font-size:12px}
+@media(max-width:730px){main{display:block}body{padding:18px 17px}header{margin-bottom:20px}header img{width:128px}section{padding:18px 12px;border-radius:26px;margin-bottom:22px}#hero{--size35:145px}h1{font-size:36px}h2{font-size:27px}button{--size35:62px;font-size:12px}nav{margin:10px 0 20px}section a{padding:12px 22px}}
+</style>
+<header><img src="brand/verdance-wordmark-white.svg" alt="VÉRDANCE">КОНЦЕПТ · 3.5</header>
+<main><section><small id="mood"></small><div id="hero"></div><h1></h1><p></p><a data-path="rhythm/?screen=home&demo=first">Начать утро</a></section>
+<div><h2>Выберите спутника</h2><nav></nav>
+<a data-path="rhythm/?screen=home&demo=garden">Мой спутник и этапы роста</a>
+<a data-path="rhythm/?screen=home&moment=before">Главная перед тренировкой</a>
+<a data-path="rhythm/?screen=home&moment=after">После тренировки</a>
+<a data-path="rhythm/?screen=cycle&demo=plan">План на неделю</a>
+<a data-path="rhythm/?screen=progress">Мои успехи</a>
+<a data-path="widgets/?demo=35">Виджеты телефона</a>
+<a href="rhythm/?screen=home&demo=new&client=new">Начать с регистрации заново</a>
+</div></main>
+<footer>Примерка не меняет достижения. Новый старт сбрасывает учебный профиль. В приложении нажмите на реплику спутника, чтобы выбрать другого. Все данные вымышлены.</footer>
+<script>
+const $=s=>document.querySelector(s)
+function pick(t){
+ $('#hero').innerHTML=Buddy.art(t);$('h1').textContent=t.name;$('#mood').textContent=t.mood.toUpperCase();$('p').textContent=t.line
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.id===t.id))
+ document.querySelectorAll('[data-path]').forEach(a=>a.href=a.dataset.path+'&try='+t.id)
+}
+for(let t of Buddy.list){let b=document.createElement('button');b.innerHTML=Buddy.art(t)+t.name;b.id=t.id;b.onclick=()=>{Buddy.preview(t.id);pick(t)};$('nav').append(b)}
+pick(Buddy.current())
+</script></html>

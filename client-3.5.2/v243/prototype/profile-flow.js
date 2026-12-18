@@ -1,0 +1,32 @@
+window.VerdanceProfile=function(c){
+  const {screens,actions,user,title,btn,link,field,form,val,checked,show,note,esc}=c;
+  screens.settings=()=>title('Настройки',link('Уведомления','notifications')+link('Приватность и календарь','privacy')+link('Документы и согласия','documents')+link('Контактные данные','contacts')+link('Устройства и сессия','devices')+link('Выгрузка данных','export')+link('О студии','studio')+link('Удалить аккаунт','delete')+link('Выйти','logout'));
+  screens.identity=()=>title('Личные данные','<p class="flow-value">'+esc(user.name||'Имя не указано')+'</p>'+link('Редактировать имя','edit-name')+link('Контакты','contacts')+link('Настройки','settings')+link('К карте','profile'));
+  screens['edit-name']=()=>title('Как к вам обращаться?',form(field('Имя','new-name','text',user.name,'maxlength="100" autocomplete="given-name"'),'Сохранить','write-name'));
+  actions['write-name']=()=>{user.name=val('new-name').trim();show('identity')};
+  screens.contacts=()=>title('Контактные данные','<p>Телефон<br>'+esc(user.phone||'Не указан')+'</p><p>Почта<br>'+esc(user.email||'Не указана')+'</p><p>Смена подтверждённого контакта требует проверки.</p>'+link('Обратиться в студию','message'));
+  screens.privacy=()=>title('Приватность',form('<p>Расписание и записи доступны при любом выборе.</p><label><input id="consent" type="checkbox" '+(user.consent?'checked':'')+'> Разрешить использование данных в личном календаре</label><label><input id="surface" type="checkbox" '+(user.enabled?'checked':'')+'> Показывать личный календарь на главной</label>','Сохранить','privacy-save')+link('На главную','home'));
+  actions['privacy-save']=()=>{if(!checked('consent')&&checked('surface')&&!user.consent)return note('Сначала подтвердите согласие или снимите выбор.');user.consent=checked('consent');user.enabled=user.consent&&checked('surface');if(!user.consent){user.mood=user.diary=user.date=''}c.privacy();window.verdance34?.consent351(user.consent);show('privacy',false);note('Настройки сохранены.')};
+  screens.documents=()=>title('Документы и согласия','<details><summary>Условия использования</summary><p>Образец документа. Окончательная версия предоставляется студией.</p></details><p>Личный календарь: '+(user.consent?'разрешён':'согласие отсутствует')+'</p>'+link('Управлять согласием','privacy'));
+  screens.devices=()=>title('Устройства и сессия','<p>Текущий вход · это устройство</p><p>Завершение сессии вернёт вас на экран входа.</p>'+link('Выйти на этом устройстве','logout'));
+  screens.logout=()=>title('Выйти из аккаунта?','<p>На этом устройстве снова потребуется вход.</p>'+btn('Выйти','exit-account')+btn('Остаться','back','link'));
+  actions['exit-account']=()=>{c.reset();show('welcome',false)};
+  screens.delete=()=>title('Удаление аккаунта',form('<p>Запрос относится к вашему клиентскому профилю. Подробные условия и срок сообщит студия.</p><label><input type="checkbox" id="remove-ok"> Я хочу передать запрос на удаление</label>','Подтвердить запрос','delete-request'));
+  actions['delete-request']=()=>{if(!checked('remove-ok'))return note('Для запроса нужно подтверждение.');user.deleted=true;show('delete-result')};
+  screens['delete-result']=()=>title('Запрос зарегистрирован','<p>Статус запроса: ожидает рассмотрения.</p>'+link('К настройкам','settings'));
+  screens.export=()=>title('Выгрузка данных','<p>В файл войдут данные этой демонстрационной сессии.</p>'+btn('Скачать копию','download'));
+  actions.download=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({name:user.name,goal:user.goal,bookings:[...c.st.mine],visits:user.visits,purchases:[...c.st.data.account.purchases.values()].map(({label,title,until,log,cost,status})=>({label,title,until,log,cost,status}))},null,2)],{type:'application/json'}));a.href=url;a.download='verdance-demo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+  screens.purchases=()=>{const a=c.st.data.account;
+    const current=[...a.purchases.values()].filter(p=>!['exhausted','expired'].includes(p.status));
+    const list=current.map(p=>'<button class="row22" data-a="choose-pass" data-id="'+p.id+'" aria-pressed="'+(a.current===p)+'">'+esc(p.title)+(p.left!=null?' · '+p.left:'')+(a.current===p?' · выбран':'')+'</button>').join('');
+    return title('Мои абонементы',(list||'<p>Активных покупок нет.</p>')+'<button class="btn" data-shop="shop">Купить абонемент</button>'+(a.current?'<button class="manageShop" data-shop="manage">Управлять абонементом</button>':'')+link('История покупок и посещений','history'))};
+  actions['choose-pass']=t=>{const a=c.st.data.account;if(a.purchases.has(t.dataset.id))a.selected=t.dataset.id;show('profile')};
+  actions['purchase-retry']=()=>{c.st.data.account.retryRead();show('profile',false)};
+  screens.history=()=>{const a=c.st.data.account;
+    const ended=[...a.archived,...[...a.purchases.values()].filter(p=>['expired','exhausted'].includes(p.status))];
+    const receipts=[...a.purchases.values()].filter(p=>p.cost).reverse().map(p=>'<p>'+esc(p.label)+' · '+p.cost.toLocaleString('ru-RU')+' ₽<br>'+ (p.refundPending?'Возврат на рассмотрении':p.starts>'2026-12-07'?'Начало '+new Date(p.starts).toLocaleDateString('ru-RU'):'Оплачено 7 декабря')+'</p>').join('')
+    return title('История',(receipts?'<h2>Новые покупки</h2>'+receipts:'')+'<h2>Завершённые покупки</h2>'+(ended.map(p=>'<p>'+esc(p.title)+' · '+esc(p.until||'Срок не указан')+'</p>').join('')||'<p>Завершённых покупок пока нет.</p>')+'<h2>Посещения</h2>'+((user.visits||[]).map(v=>'<p>'+esc(v.date)+' · '+esc(v.name)+'</p>').join('')||'<p>Посещений пока нет.</p>'))};
+  screens.studio=()=>title('Студия VÉRDANCE',link('Написать в студию','message')+link('Документы','documents'));
+  screens.message=()=>title('Написать в студию',form(field('Сообщение','msg','text','','maxlength="2000"'),'Сохранить обращение','message-save'));
+  actions['message-save']=()=>{if(!val('msg').trim())return note('Введите сообщение.');user.message=val('msg');note('Обращение сохранено в этой сессии.')};
+};

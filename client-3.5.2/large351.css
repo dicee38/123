@@ -1,0 +1,56 @@
+/* Только масштаб крупнее стандартного. */
+.large-type .phone .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;align-items:start;padding:7px 0 calc(7px + env(safe-area-inset-bottom));gap:0}
+.large-type .phone .tabbar button,.large-type .phone .tabbar span{min-width:0;width:100%;padding:0;white-space:normal;overflow-wrap:anywhere;line-height:1.16;height:auto;min-height:44px}
+.large-type .phone .tabbar button{justify-content:flex-start}
+.large-type .phone .screen,.large-type .phone .flow{padding-bottom:calc(190px + env(safe-area-inset-bottom));scroll-padding-bottom:190px}
+.large-type .v3.vsheet{max-width:100%;max-height:92dvh;overflow-y:auto;box-sizing:border-box;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.large-type :is(.v3,.flow,.screen,.sheet,.care24) :is(button,h1,h2,h3,b,strong,p,small,span,div,label){min-width:0;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
+.large-type :is(.v3,.flow,.screen,.sheet,.care24) :is(h1,h2,h3,p,strong,small,b){line-height:1.18}
+.large-type :is(.v3,.flow,.screen,.sheet,.care24) :is(button:not(.round,.circ,.day),.vflex,.vseg,.vrow,.lrow,.head31,.rhTabs,.energy31,.actions,.meta){height:auto;max-width:100%;line-height:1.2}
+.large-type :is(.vflex,.vseg,.head31,.facts,.rhTabs,.energy31,.payline,.sc-head,.buttons,.chips){flex-wrap:wrap;row-gap:8px}
+.large-type .v3 .vseg{display:flex;flex-wrap:wrap}
+.large-type .v3 .vseg>*{flex:1 1 7em;padding:8px 4px;min-height:44px}
+.large-type .v3 :is(.vrow,.vlink,.vbtn,.pill31,.go31),.large-type .flow button{white-space:normal;min-height:44px;padding-block:10px}
+.large-type .phone .round{flex:none;padding:0;min-width:38px;min-height:38px}
+.large-type .phone .lrow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:6px;padding-block:12px}
+.large-type .phone .lrow .tm{grid-column:1}
+.large-type .phone .lrow>span:nth-child(2){grid-column:1}
+.large-type .phone .lrow .th{grid-column:2;grid-row:1/3;align-self:center}
+.large-type .v3 .talk35{height:auto;min-width:0}
+.large-type .v3 .talk35 span:not(.art35){display:block;max-height:none;overflow:visible}
+.large-type .phone .days button{flex-shrink:0;min-width:2.6em}
+.large-type .v3 .energy31{display:flex;flex-wrap:wrap}
+.large-type .v3 .energy31 button{flex:1 1 6em;min-height:44px}
+
+.large-type .phone .glassTop~.screen>.cover{height:auto;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;padding:185px 18px 54px}
+.large-type .phone .screen>.cover .cl{position:relative;inset:auto;width:auto;padding:0;max-width:100%;margin:0}
+.large-type .phone .screen>.cover .cl h2{line-height:1.04;white-space:normal;overflow-wrap:anywhere}
+.large-type .phone .screen .wk-head,.large-type .phone .screen .wk-actions{flex-wrap:wrap;height:auto;gap:6px}
+.large-type .phone .screen .wk-actions button{height:auto;min-height:44px}
+.large-type .phone .plan26link{position:static;display:block;margin-left:auto}
+.large-type .v3.vsheet header{position:relative}
+.large-type .v3.vsheet header button{flex:none;min-width:44px;min-height:44px}
+.large-type .phone .glassTop .issue{white-space:normal;line-height:1.15;text-align:center}
+.large-type .phone .passname{white-space:normal;height:auto;text-overflow:clip;line-height:1.06}
+.large-type .phone .tabbar{background-color:#fffffff5}
+.large-type .phone .tabbar button{hyphens:auto}
+
+.large-type .phone:has(.tabbar) .screen{bottom:var(--bar351,112px);padding-bottom:32px;scroll-padding-bottom:16px}
+.large-type .phone:has(.tabbar) .flow{height:calc(100% - var(--bar351,112px));padding-bottom:32px;scroll-padding-bottom:16px}
+.large-type .phone .glassTop~.screen[data-part=scroll]{top:calc(155px + var(--safe));padding-top:0;scroll-padding-top:8px}
+.large-type .phone .glassTop~.screen>.cover{position:relative;top:auto;padding-top:32px;min-height:280px}
+.large-type .phone .glassTop~.screen .bars{top:12px}
+.large-type .phone .glassTop{background:#154e41;height:calc(155px + var(--safe))}
+.large-type .phone .glassTop .issue{top:calc(108px + var(--safe))}
+.large-type .phone .screen .leaf{padding-bottom:28px}
+.large-type .phone h1,.large-type .phone .head31{hyphens:auto}
+
+.large-type .phone .glassTop~.screen[data-part=scroll]>.cover{margin-top:0;max-height:none;min-height:max-content}
+.large-type .phone .glassTop~.screen[data-part=scroll]>.cover .cl{flex-shrink:0}
+.large-type .phone .glassTop~.screen[data-part=scroll]{top:calc(165px + var(--safe))}
+.large-type .phone .glassTop{height:calc(165px + var(--safe))}
+.large-type body.shot .phone .tabbar{padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+
+/* Текст истории не должен перехватывать касания зон листания. */
+.viewer .vtxt,.viewer .vtxt :is(.eyebrow,h3,p){pointer-events:none}
+.viewer .vtxt :is(button,a){pointer-events:auto}

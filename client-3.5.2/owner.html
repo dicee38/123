@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="icon" href="brand/verdance-mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Три решения владельца · VÉRDANCE</title><link rel="stylesheet" href="review.css"><header><a href="index.html"><img width="132" alt="VÉRDANCE" src="./brand/verdance-wordmark-burgundy.svg"></a><a href="index.html">Все разделы</a><a href="frames.html">14 кадров</a><a href="owner.html">Три решения</a></header><main><small>CLIENT  /  3.5.2</small><h1>Три решения владельца</h1><nav><button data-k="0">Встречи</button><button data-k="1">Цели</button><button data-k="2">Резервное фото</button></nav>
+<section><aside><h2 id="heading"></h2><p id="description"></p><nav id="variants"></nav><p id="status" role="status"></p></aside><iframe title="Предложение" id="demo"></iframe><img hidden alt="Образец резерва" id="shot"></section>
+<script>
+const $=s=>document.querySelector(s),f=$('#demo'),pic=$('#shot')
+const topics=[['12 декабря','Встречи в листе даты. Выберите «Знакомство с клубом» или «Женский завтрак». Проверьте время и переход к своей встрече.',['Открыть дату']],['Цель при регистрации','Примерка в изолированном листе. В расширенном варианте к трём целям добавлены две прежние. Выбор здесь не меняет профиль.',['Три цели','Пять целей']],['Если фотографий нет','Кандидаты из имеющихся ресурсов студии. Общий резерв пока не назначен. При отсутствии разрешённого кадра остаётся фирменная заглушка.',['Зал','Ресепшен','Заглушка']]]
+function show(k,j=0){
+ document.querySelectorAll('[data-k]').forEach(n=>n.setAttribute('aria-pressed',+n.dataset.k===k))
+ const [title,copy,choices]=topics[k];$('#heading').textContent=title;$('#description').textContent=copy;$('#status').textContent=''
+ $('#variants').replaceChildren(...choices.map((name,n)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(k,n);b.setAttribute('aria-pressed',j===n);return b}))
+ f.hidden=k===2;pic.hidden=!f.hidden;f.onload=null
+ if(k===2){pic.src='./'+['photos/hall.jpg','photos/reception.jpg','brand/verdance-mark.svg'][j];pic.style.background='#154e41';pic.style.objectFit=j===2?'contain':'cover';pic.style.padding=j===2?'84px':'0';return}
+ f.onload=()=>{let doc=f.contentDocument
+ if(!doc||!doc.body||doc.readyState!=='complete'||doc.URL==='about:blank')return
+ if(k===0&&!doc.querySelector('[data-v="tab:1"]'))return
+ if(k===1&&(!doc.URL.includes('goal-preview.html')||new URL(doc.URL).searchParams.get('set')!==String(j)))return
+ if(k===0){doc.querySelector('[data-v="tab:1"]').click();doc.querySelector('[data-v="date:2026-12-12"]').click();return}
+ let dlg=doc.querySelector('dialog.vsheet')
+ if(!dlg||!dlg.querySelector('[data-v="goal34"]'))return
+ if(!dlg.open)dlg.showModal()
+ let btn=dlg.querySelector('[data-v="goal34"]')
+ if(j)for(const text of ['Выносливость','Восстановление']){let el=btn.cloneNode(true);el.querySelector('b,strong,span')?el.querySelector('b,strong,span').textContent=text:el.textContent=text;el.dataset.v='goal34:'+text;btn.before(el)}
+ for(const n of dlg.querySelectorAll('[data-v^=goal34]')){n.dataset.choice=n.dataset.v;delete n.dataset.v}
+ dlg.addEventListener('click',ev=>{let b=ev.target.closest('[data-choice]');if(!b)return;ev.stopImmediatePropagation();$('#status').textContent=b.dataset.choice.split(':')[1]||'Цель пропущена'},true)}
+ f.src=k?'goal-preview.html?set='+j:'./rhythm/?sample352=1&screen=cycle'
+}
+document.querySelectorAll('[data-k]').forEach(n=>n.onclick=()=>show(+n.dataset.k));show(0)
+</script></main></html>

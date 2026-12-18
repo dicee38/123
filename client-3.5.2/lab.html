@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="icon" href="brand/verdance-mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VÉRDANCE · Витрина уведомлений</title>
+<style>@font-face{font-family:onest;src:url(fonts/Onest-VF.woff2)}@font-face{font-family:vd;src:url(../v5.1/fonts/VERDANCE-Display-Regular.woff2)}
+*{box-sizing:border-box}body{margin:auto;max-width:980px;color:#29181d;font:16px/1.45 onest,sans-serif;display:grid;grid-template-columns:1fr 390px;gap:40px;padding:32px 22px 70px}
+img{width:148px}h1{font:400 44px/1 vd;margin:26px 0 16px}a,button{color:#56132b}label,summary{display:block;color:#20533e;font-weight:500;margin-top:12px}summary{cursor:pointer;display:list-item;padding:10px 0}
+select,input,button{font:inherit;border:1px solid #dedad8;background:white;padding:11px;border-radius:14px;max-width:100%;min-width:0}select,input{width:100%;margin-top:5px;color:#29181d}button{cursor:pointer;flex:auto}#send{background:#56132b;color:white}section{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}section label{flex:1;min-width:0}output{display:block;color:#20533e;padding:12px 0;font-weight:500}
+aside{position:sticky;top:8px;align-self:start}iframe{display:block;width:100%;height:min(844px,92dvh);border:0;box-shadow:0 10px 42px #30101c16;border-radius:24px}p{font-size:15px}#copy{border-left:3px solid #20533e;padding-left:14px}a{display:inline-block;padding:8px 8px 8px 0}
+@media(max-width:820px){body{display:block;padding:18px 0}main{padding:0 16px}aside{max-width:430px;margin:auto;position:static}iframe{border-radius:0}h1{font-size:34px;margin:12px 0}}
+</style><main><img alt="VÉRDANCE" src="brand/verdance-wordmark-burgundy.svg"><h1>Уведомления</h1>
+<p>Демо без отправки. «Образец» показывает баннер без учёта лимитов. «Проверить» применяет настройки. Нажмите на баннер для перехода.</p>
+<label>Событие<select id="eventList"></select></label><p id="copy"></p>
+<section><label>День<select id="day"><option value="-1">6 декабря</option><option selected value="0">7 декабря</option><option value="1">8 декабря</option></select></label><label>Время · МСК<input type="time" value="12:00" id="at" required></label></section>
+<section><button data-op="preview">Образец</button><button id="send" data-op="send">Проверить</button><button data-op="settings">Подробные настройки · стенд</button></section>
+<details><summary>Сценарии и согласия</summary>
+<p>Обычные события проходят с 08:00 до 22:00, до трёх в день. Вода в 12:00, сон в 21:30. Для личных событий включите согласия в демо. Выбор сохраняется до перезагрузки.</p>
+<section id="cases"></section></details>
+
+<a href="rhythm/?screen=profile">Полный прототип</a> <a href="rhythm/?entry=notifications">Центр</a> <button data-op="reset">Сброс</button>
+</main><aside><output aria-live="polite">Подключено демоустройство</output><iframe title="Демонстрация VÉRDANCE" src="rhythm/?entry=notifications&lab=1"></iframe></aside>
+<script src="v243/prototype/catalog.js"></script><script>
+const el=s=>document.querySelector(s),f=el('iframe'),sel=el('select'),out=el('output');
+for(const [g,t] of Object.entries(noticeGroups)){
+ const opt=document.createElement('optgroup');opt.label=t;sel.append(opt);
+ for(const x of noticeCatalog.filter(x=>x.g===g))opt.append(new Option(x.name,x.i))
+}
+sel.onchange=()=>{const x=noticeCatalog[sel.value];el('#copy').textContent=noticeGroups[x.g]+' · '+x.body;el('#at').value=x.code==='wellbeing.sleep'?'21:30':x.code==='training.reminder'?'17:00':'12:00'};sel.onchange();
+for(const [k,t] of Object.entries({center:'История',empty:'Пусто',loading:'Загрузка',error:'Ошибка',offline:'Нет сети',quiet:'Тишина · 23:00',limit:'Лимит исчерпан',consent:'Дать демосогласия',revoke:'Отозвать согласия',default:'Первый запрос',denied:'Отказ',unsupported:'Без поддержки',install:'iPhone · PWA',android:'Android · PWA',native:'Android · RuStore',granted:'Подключить Web Push'})){
+ const b=document.createElement('button');b.dataset.op=k;b.textContent=t;el('#cases').append(b)
+}
+window.onmessage=e=>{if(e.source===f.contentWindow&&e.origin===location.origin&&e.data?.kind==='result')out.textContent=e.data.result};
+document.onclick=e=>{
+ let op=e.target.dataset.op;if(!op)return;
+ if(op==='reset')return location.reload();
+ if(op==='quiet'){el('#at').value='23:00';op='send'}
+ if(!el('#at').reportValidity())return;
+ f.contentWindow.postMessage({kind:'demo',op,i:Number(sel.value),day:Number(el('#day').value),time:el('#at').value},location.origin==='null'?'*':location.origin);
+ if(innerWidth<=820)el('aside').scrollIntoView()
+};
+</script></html>

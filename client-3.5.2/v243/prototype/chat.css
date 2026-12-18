@@ -1,0 +1,47 @@
+.phone .vc{position:absolute;inset:0;z-index:200;overflow:hidden;background:#faf9f6;color:#241d1c;--wine:#60182e;--pad:max(46px,env(safe-area-inset-top));--safeB:max(18px,env(safe-area-inset-bottom));font-size:15px}
+.vc:before{content:"";position:absolute;inset:-25px;background:url(../../photos/hall.jpg) center/cover;filter:blur(19px) saturate(.68);opacity:.28}
+.vc button{display:grid;place-items:center;min-width:40px;height:40px;padding:0;border:0;border-radius:50%;color:inherit;background:transparent;cursor:pointer;font:inherit}
+.vc button:active{transform:scale(.96)}
+.vc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.vc .pane,.vc button.pane{background:linear-gradient(125deg,#ffffffb8,#ffffff62 68%,#ffffffa8);border:1px solid #ffffffcf;box-shadow:inset 0 -2px 3px #ffffff66,inset 0 1px 1px white,0 5px 16px #2c161215;-webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%)}
+.vc .vh{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:var(--pad) 16px 13px;border-radius:0 0 29px 29px;background-color:#fffcfa68}
+.vc .seal{display:grid;place-items:center;width:45px;height:45px;background:linear-gradient(145deg,#416853,#14382b);border-radius:50%}
+.seal img{width:28px}
+.vc .who{font:400 23px/1.1 var(--head);flex:1}
+.vc .who small{display:flex;gap:5px;align-items:center;color:#3a5947;font:500 12px/1.6 Onest,sans-serif}
+.vc .who small:before{content:"";width:7px;height:7px;background:#548967;border-radius:100%}
+.vc .thread{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:calc(var(--pad) + 77px) 15px var(--foot,150px);scrollbar-width:none;user-select:text}
+.vc .stamp{margin:0 auto 17px;font-size:12px;width:fit-content;color:#5a504b;border-radius:30px;padding:6px 13px}
+.vc .msg{position:relative;max-width:83%;width:fit-content;padding:11px 14px 9px;margin:6px 0;border-radius:20px 20px 20px 6px;line-height:1.37;overflow-wrap:anywhere;white-space:pre-wrap;background-color:#ffffffae}
+.vc .msg.mine{background:linear-gradient(145deg,#782540,#541328);color:white;margin-left:auto;border-radius:20px 20px 6px 20px;box-shadow:inset 0 1px #ffffff38,0 3px 8px #4e0a2012}
+.vc .mine+.msg:not(.mine),.vc .msg:not(.mine)+.mine{margin-top:14px}
+.vc time{float:right;margin:6px 0 0 12px;font-size:11px;color:#716862;line-height:1.2}
+.vc .mine time{color:#fffe}
+.vc .photo{width:100%;height:auto;margin:0 0 7px;border-radius:15px;overflow:hidden}
+.vc .photo img{width:100%;height:clamp(100px,19dvh,180px);object-fit:cover;object-position:center 55%}
+.vc .msg:has(.photo){padding:5px 5px 10px;width:78%}
+.vc .msg:has(.photo) span{display:block;padding:0 8px}
+.vc .dock{position:absolute;inset:auto 0 0;padding:10px 12px var(--safeB);background:linear-gradient(transparent,#f6f4f1b8 58%,#f6f4f1)}
+.vc .suggest{display:flex;gap:7px;overflow:auto;scrollbar-width:none;margin-bottom:10px}
+.vc .suggest button{white-space:nowrap;min-width:max-content;border-radius:23px;padding:0 14px;font-size:13px;font-weight:500;height:36px;color:var(--wine)}
+.vc .write{display:flex;align-items:end;gap:3px;padding:6px;border-radius:29px;background-color:#ffffff85}
+.vc textarea{display:block;flex:1;min-width:0;resize:none;background:none;border:none;outline:none;padding:9px 3px;font:400 16px/22px Onest,sans-serif;color:inherit;max-height:128px}
+.vc .write:focus-within{border-color:#60182e55}
+.vc .write button{color:var(--wine)}
+.vc button.send{background:var(--wine);color:white}
+.vc .send:disabled{opacity:.46}
+.vc .zoom{position:absolute;inset:0;width:100%;height:100%;background:#130e0dee;border-radius:0;color:white}
+.vc .zoom img{max-width:100%;max-height:90dvh}
+.vc .zoom svg{position:absolute;right:20px;top:var(--pad)}
+.vc .sb{color:#231d1c}
+@media(prefers-reduced-motion:no-preference){.vc .fresh{animation:appearVC .22s ease-out}@keyframes appearVC{from{opacity:0;transform:translateY(8px)}}}
+.phone .vc .sb{background:transparent!important;pointer-events:none}
+.phone .vc .vh{padding-top:max(55px,env(safe-area-inset-top))}
+.vc .thread{padding-top:calc(var(--pad) + 86px)}
+.vc .back:focus{outline:none}
+.vc .back:focus-visible{outline:2px solid #60182e;outline-offset:3px}
+.vc .suggest{justify-content:space-between;gap:4px}
+.vc .suggest button{padding:0 10px;flex:auto;font-size:clamp(11px,3.3vw,14px)}
+.vc .msg{display:flow-root}
+.vc .thread .photo:focus{outline-offset:-3px}
+.vc .zoom{z-index:40}
